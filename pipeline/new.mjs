@@ -48,8 +48,9 @@ writeFileSync(path.join(hfDir, 'index.html'), fill(readFileSync(path.join(ROOT, 
 copyFileSync(gsap, path.join(hfDir, 'assets', 'vendor', 'gsap.min.js'));
 
 if (from) {
-  // an example: its script, README, frames and assets (never its voice or output)
-  for (const f of ['cuts.json', 'README.md']) if (existsSync(path.join(from, f))) copyFileSync(path.join(from, f), path.join(dir, f));
+  // an example: its script, README, upload copy, cards, frames and assets (never its voice or output)
+  for (const f of ['cuts.json', 'README.md', 'publish.md']) if (existsSync(path.join(from, f))) copyFileSync(path.join(from, f), path.join(dir, f));
+  if (existsSync(path.join(from, 'cards'))) cpSync(path.join(from, 'cards'), path.join(dir, 'cards'), { recursive: true });
   for (const sub of ['compositions', 'assets']) { const s = path.join(from, 'hyperframes', sub); if (existsSync(s) && statSync(s).isDirectory()) cpSync(s, path.join(hfDir, sub), { recursive: true }); }
 } else {
   writeFileSync(path.join(dir, 'cuts.json'), readFileSync(path.join(ROOT, 'templates', 'project', 'cuts.json'), 'utf8').replaceAll('{{TITLE}}', title.replace(/"/g, '\\"')));

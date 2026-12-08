@@ -1,0 +1,6 @@
+description = "Turn a finished video into a card post (carousel 4:5 + square set), rendered and layout-checked."
+prompt = """
+Follow this guide. The user's request: {{args}}
+
+@{.claude/skills/cards/SKILL.md}
+"""

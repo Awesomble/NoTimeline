@@ -1,0 +1,6 @@
+description = "Draft replies to a pasted comment on a posted video, within the video's checked facts."
+prompt = """
+Follow this guide. The user's request: {{args}}
+
+@{.claude/skills/reply/SKILL.md}
+"""

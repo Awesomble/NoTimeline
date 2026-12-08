@@ -54,7 +54,7 @@ Viewers decide in the first seconds. The opening carries the strongest moment of
 | ⑤ render | `stages/5-render.md` | MP4, look, listen, fix | `render.mjs` · `review.mjs` (or `build.mjs --from render`) |
 
 `node pipeline/build.mjs <p>` runs voice → timing → audio → captions → assemble → check in one command (`--render` adds render + review; `--from <step>` restarts at a step) and prints the one command to re-run when a step fails. Use it whenever you would run those steps in a row.
-| ⑥ publish | `stages/6-publish.md` | upload copy | writes `publish.md` |
+| ⑥ publish | `stages/6-publish.md` → the `review` skill | upload copy | `publish.md` · `publish-check.mjs` |
 
 Read only the stage file you are in. Project state lives in the project's `README.md` ("Status" at the top) — update it at each stage so another session can continue.
 

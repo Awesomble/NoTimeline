@@ -8,7 +8,7 @@ You tell your AI coding agent — **Claude Code, Codex CLI (GPT) or Gemini CLI**
 ① research → ② plan (hook, script, pictures) → ③ voice + timing → ④ frames, sound, captions → ⑤ render + review → ⑥ upload copy
 ```
 
-What you get per video: `output/<slug>-v1.mp4` (1080×1920, 60 fps, voice + music + effects + captions), `.srt`, `cover.jpg`, `publish.md` (titles, captions, hashtags for YouTube Shorts, TikTok, Instagram).
+What you get per video: `output/<slug>-v1.mp4` (1080×1920, 60 fps, music + effects + captions, voice if you chose one), `.srt`, `cover.jpg`, `publish.md` (titles, captions, hashtags for YouTube Shorts, TikTok, Instagram, Threads/Facebook, X). On request: a card post (carousel images), replies to comments.
 
 ## Quick start
 
@@ -35,7 +35,7 @@ node pipeline/build.mjs 001 --render
 | **Gemini CLI** | `gemini` — trust the folder when asked (`/trust`) | `/setup`, then `/video <topic>` — or just say it |
 | Cursor, Copilot, Windsurf… | open the folder | "Read AGENTS.md and set this up" |
 
-All of them read the same instructions (`AGENTS.md`, plus `CLAUDE.md` / `GEMINI.md`) and the same three skills (setup, video, research). The scripts don't depend on any model.
+All of them read the same instructions (`AGENTS.md`, plus `CLAUDE.md` / `GEMINI.md`) and the same seven skills (setup, video, research, review, cards, reply, ss). The scripts don't depend on any model.
 
 ## Defaults and options
 
@@ -57,6 +57,10 @@ The agent follows two skills in this repo:
 
 - [`.claude/skills/setup`](.claude/skills/setup/SKILL.md) — the four questions (caption language, narration, narration language, pictures), install, doctor, example render.
 - [`.claude/skills/research`](.claude/skills/research/SKILL.md) — finding and reading sources, what people search, topic cards ("give me 5 video ideas about …").
+- [`.claude/skills/review`](.claude/skills/review/SKILL.md) — upload copy for YouTube Shorts, TikTok, Instagram, Threads/Facebook and X, checked against each platform's limits.
+- [`.claude/skills/cards`](.claude/skills/cards/SKILL.md) — the video retold as a card post (4:5 carousel + 1:1 set), every card rendered and layout-checked.
+- [`.claude/skills/reply`](.claude/skills/reply/SKILL.md) — replies to comments, inside the video's checked facts.
+- [`.claude/skills/ss`](.claude/skills/ss/SKILL.md) — numbered still sheets with the script, for review.
 - [`.claude/skills/video`](.claude/skills/video/SKILL.md) — the six steps, with the craft rules that matter most: **the first frame is a poster** (title + hook over a full-screen key visual), **the first line throws the stakes instead of asking a question**, the keyword lands at ~2 s with a visual change, a caption highlight and a sound, and every later key word gets the same treatment.
 
 Codex finds them in `.agents/skills/`, Gemini CLI in `.gemini/skills/` (also as `/setup` and `/video` commands) — all links to the same files — and every agent reads [AGENTS.md](AGENTS.md).
@@ -79,6 +83,8 @@ The agent writes one HTML file per cut ([docs/frames.md](docs/frames.md)); the s
 | `assemble.mjs <p>` | wire frames, voice, music, effects, captions into one composition |
 | `check.mjs <p>` | project rules + HyperFrames lint/check + a still sheet |
 | `render.mjs <p>` · `review.mjs <p>` | MP4 + SRT + cover, verified · stills from the MP4 for the final look |
+| `publish-check.mjs <p>` | upload copy against each platform's limits (`pipeline/lib/platforms.json`) and risky wording |
+| `cards.mjs <p> [--init \| --square]` | card posts: render every card and check text (off-card, overlap, mid-word breaks, contrast measured under the text) |
 
 Rendering is done by [HyperFrames](https://hyperframes.heygen.com) (HTML → video, pinned in `studio.json`), animation by [GSAP](https://gsap.com).
 

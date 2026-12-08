@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-08",
+  "note": "Upload-copy limits used by pipeline/publish-check.mjs and the /review skill. Platforms change these: if one looks wrong, check the platform's help page and fix it here (one place).",
+  "platforms": {
+    "youtube":   { "label": "YouTube Shorts", "title_max": 100, "description_max": 5000, "hashtags_max": 60, "hashtags_best": [3, 5], "comment_max": 10000, "note": "the first 3 hashtags show above the title; more than 60 and YouTube ignores them all" },
+    "tiktok":    { "label": "TikTok", "caption_max": 2200, "hashtags_best": [2, 4], "comment_max": 150 },
+    "instagram": { "label": "Instagram Reels", "caption_max": 2200, "hashtags_max": 5, "hashtags_best": [3, 5], "comment_max": 2200, "note": "only the first ~125 characters show before 'more'" },
+    "threads":   { "label": "Threads / Facebook", "text_max": 500, "hashtags_max": 1, "comment_max": 500, "note": "one topic tag" },
+    "x":         { "label": "X", "text_max": 280, "weights": { "cjk": 2, "url": 23, "emoji": 2 }, "hashtags_best": [1, 2], "comment_max": 280 },
+    "carousel":  { "label": "Card post (Instagram / Threads / Facebook)", "caption_max": 2200, "hashtags_max": 5, "comment_max": 2200 }
+  },
+  "banned": [
+    { "pattern": "\\b(the (best|cheapest|biggest|worst)|world'?s (first|best|only)|number one|no\\.? ?1)\\b", "flags": "i", "label": "superlative without proof — use the checked number, or drop it" },
+    { "pattern": "\\b(100 ?% ?(guaranteed|free|safe)|guaranteed|always works|never fails|risk[- ]free|no conditions)\\b", "flags": "i", "label": "guarantee — state the conditions and exceptions instead" },
+    { "pattern": "\\b(act now|last chance|ends (today|tonight|soon)|limited time|final hours|before it'?s too late|hurry)\\b", "flags": "i", "label": "urgency — only with a real, dated deadline from your facts" },
+    { "pattern": "\\b(save this( post)?|share this|send this to|tag (a|your) friend|comment (below )?if|like if|follow for more)\\b", "flags": "i", "label": "engagement bait — platforms demote it; give a reason to save instead of asking" },
+    { "pattern": "(you won'?t believe|shocking|insane|mind-?blowing)", "flags": "i", "label": "clickbait word the video doesn't pay off" }
+  ]
+}

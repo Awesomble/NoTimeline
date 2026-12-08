@@ -1,0 +1,6 @@
+description = "Show the still sheets (before or after rendering) with the script, numbered for review."
+prompt = """
+Follow this guide. The user's request: {{args}}
+
+@{.claude/skills/ss/SKILL.md}
+"""

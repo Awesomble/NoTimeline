@@ -1,0 +1,6 @@
+description = "Write the upload copy (titles, captions, hashtags, first comment) for a finished video into publish.md and check it."
+prompt = """
+Follow this guide. The user's request: {{args}}
+
+@{.claude/skills/review/SKILL.md}
+"""

@@ -1,0 +1,6 @@
+description = "Set this repository up: ask about captions, narration and pictures (or use the free defaults), install, check, render the example."
+prompt = """
+Follow this setup guide exactly. The user's extra words, if any: {{args}}
+
+@{.claude/skills/setup/SKILL.md}
+"""

@@ -1,0 +1,61 @@
+# AGENTS.md — rules for any AI agent working in this repository
+
+This repository turns a topic into a finished short vertical video (MP4 + captions + upload copy) with no editing app. You, the agent, do the research, writing and frame design; the scripts in `pipeline/` do voice, timing, sound, captions, assembly and rendering.
+
+## Where to start
+
+| The user says | Do |
+|---|---|
+| "set this up", "install", "get started", first message in a fresh clone, or `node pipeline/doctor.mjs` fails | follow `.claude/skills/setup/SKILL.md` |
+| "make a video about …", a link or notes to turn into a video, "continue project 3", "fix the video" | follow `.claude/skills/video/SKILL.md` (then only the stage file you are in) |
+| anything about writing frame HTML | `docs/frames.md` |
+
+The skill files live in `.claude/skills/`; `.agents/skills/` (Codex) and `.gemini/skills/` (Gemini) link to the same files.
+
+## Which AI tool
+
+Everything here is plain files and Node scripts, so any coding agent with a shell can run it. The same two guides are offered in each tool's native way:
+
+| Tool (model) | Reads | Start with | Notes |
+|---|---|---|---|
+| Claude Code (Claude) | `CLAUDE.md` → this file; skills in `.claude/skills/` | `/setup`, `/video` or plain words | |
+| Codex CLI (GPT) | this file; skills in `.agents/skills/` | `$setup`, `$video` or plain words | start it with `codex --sandbox danger-full-access`: rendering launches a local Chrome that Codex's default macOS sandbox kills (tested) — see "Sandboxes" |
+| Gemini CLI (Gemini) | `GEMINI.md` + this file (`.gemini/settings.json`); skills in `.gemini/skills/`; commands `/setup`, `/video` | `/setup`, `/video` or plain words | trust the folder (`/trust`) so skills and settings load |
+| Cursor, Copilot, Windsurf, others | this file | plain words | open the guide files by path (table above) |
+
+**Looking at images.** Review sheets are JPEGs in `projects/<p>/output/review/`. Open them with your image-capable file tool (Claude: Read · Codex: view_image · Gemini: read_file). If your tool cannot show you images, say so in the report and ask the user to look — never claim you checked a sheet you could not see.
+
+**Long commands.** Setup (first run), transcription and rendering take from tens of seconds to a few minutes. Run them in the foreground and wait; don't start the next step until the command has printed its ✓ or ✗ line. `node pipeline/build.mjs <p>` runs voice → timing → audio → captions → assemble → check in one go and tells you the one command to re-run if a step fails.
+
+**Sandboxes.** The first setup downloads tools and models (npm, Python packages, a voice model, a Whisper model, a headless browser) into the user's caches, and rendering starts a local browser. Agents that run commands in a restricted sandbox (Codex's default) fail there with errors like `ENOTFOUND`, `ENOTCACHED`, `EPERM`, `Operation not permitted` or "network is disabled". When the user's cache folders can't be written, the scripts already fall back to `.cache/` inside the repo, so setup and voice can work in a sandbox with network; rendering still cannot. Don't work around it — tell the user to restart the agent with full access (Codex: `codex --sandbox danger-full-access`), then run the same command again (`build.mjs` prints it).
+
+## Always
+
+- Run commands from the repository root: `node pipeline/<script>.mjs <project>`. A project is named by its number (`3`) or folder name.
+- Use the pipeline's pinned HyperFrames version (the scripts call `npx -y hyperframes@<studio.json version>` from the root). Don't install or upgrade tools in the middle of a video.
+- Keep each project's state, facts, decisions and asset sources in that project's `README.md`. Don't create other notes, backups or report files in the repo; scratch work goes in the system temp folder.
+- Verify before you claim: a check you didn't run, a render you didn't make, a sound you couldn't hear — say so.
+- A video request runs to the end (⑥) without asking for approval at each step; report once at the end. Stop only for: an unverifiable fact the video depends on, a licence problem, or a choice with no sensible default.
+
+## Never
+
+- Print, copy or commit `.env.local`, or ask the user to paste keys into the chat. Keys are typed into `.env.local` by the user.
+- Use pictures, music or sound that need on-screen credit, or put credits/watermarks on screen. Allowed: CC0, public domain, the user's own, generated, and the bundled library in `resources/`.
+- Invent facts, deadlines or urgency, or exaggerate a value beyond its source.
+- Copy another creator's video, script, characters or artwork.
+- Upload or post anything — the user uploads.
+- Delete `projects/*/voice/` (paid voices cost money to remake) or anything in `resources/`.
+- Re-synthesize voice lines whose text did not change.
+
+## Layout
+
+```
+pipeline/            scripts (Node 22+, no npm install) — lib/core.mjs holds shared helpers
+pipeline/providers/  voice providers (kokoro · say · elevenlabs)
+templates/           new-project skeleton and the composition template
+examples/hello/      the example video (script + 5 frames) used as the smoke test
+resources/           CC0 sound effects + music (catalog.json in each), fonts, icons
+docs/                frames contract · safe zones · providers · troubleshooting
+projects/NNN-slug/   one video: cuts.json · README.md · voice/ · hyperframes/ · output/ (output is regenerated)
+studio.json          the user's settings (written by setup.mjs)
+```

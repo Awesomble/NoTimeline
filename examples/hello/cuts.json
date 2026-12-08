@@ -1,0 +1,165 @@
+{
+  "title": "No timeline",
+  "settings": {
+    "language": "en",
+    "captions": {
+      "language": "",
+      "second": ""
+    },
+    "voiceCast": {
+      "kokoro": {
+        "narrator": "af_heart"
+      },
+      "say": {
+        "narrator": "Samantha"
+      }
+    }
+  },
+  "mood": "upbeat",
+  "hook": {
+    "throw": "Still editing shorts on a timeline? This one never touched an editor.",
+    "keyword": "never",
+    "posterTitle": "NO TIMELINE",
+    "posterHook": "NEVER EDITED",
+    "keyVisual": "An editing timeline full of coloured clips filling the screen — it falls apart on \"never\""
+  },
+  "cuts": [
+    {
+      "id": "01-hook",
+      "say": "Still editing shorts on a timeline? This one never touched an editor.",
+      "keywords": [
+        "never"
+      ],
+      "visual": "Poster: NO TIMELINE / NEVER EDITED over a full-screen editing timeline. Playhead sweeps; on \"never\" the clips fall away.",
+      "sfx": [
+        {
+          "sound": "whoosh-quick",
+          "at": 0.1,
+          "volume": 0.45,
+          "note": "playhead starts"
+        },
+        {
+          "sound": "impact-punch",
+          "word": "never",
+          "offset": -0.02,
+          "volume": 0.7,
+          "note": "clips drop"
+        },
+        {
+          "sound": "whoosh-low-short",
+          "word": "editor.",
+          "offset": 0.1,
+          "volume": 0.5,
+          "note": "push into the next cut"
+        }
+      ]
+    },
+    {
+      "id": "02-script",
+      "say": "It began as five plain lines of text in one file.",
+      "keywords": [
+        "five plain lines"
+      ],
+      "visual": "A file card rises; five lines type in; a huge 5 slams on \"five\".",
+      "sfx": [
+        {
+          "sound": "card-place",
+          "at": 0.05,
+          "volume": 0.6,
+          "note": "card lands"
+        },
+        {
+          "sound": "pop-pluck",
+          "word": "five",
+          "volume": 0.8,
+          "note": "5 slams"
+        },
+        {
+          "sound": "typing",
+          "word": "lines",
+          "volume": 0.35,
+          "note": "lines type in"
+        }
+      ]
+    },
+    {
+      "id": "03-voice",
+      "say": "Every line sets its own timing, whether a voice reads it or you do.",
+      "keywords": [
+        "timing"
+      ],
+      "visual": "A flat line becomes a waveform; on \"timing\" five cut blocks drop into the track; VOICE: OPTIONAL pops on \"voice\".",
+      "sfx": [
+        {
+          "sound": "riser-short",
+          "word": "line",
+          "volume": 0.35,
+          "note": "waveform grows"
+        },
+        {
+          "sound": "card-slide",
+          "word": "timing,",
+          "volume": 0.6,
+          "note": "blocks drop"
+        },
+        {
+          "sound": "chime-up",
+          "word": "voice",
+          "volume": 0.5,
+          "note": "VOICE: OPTIONAL"
+        }
+      ]
+    },
+    {
+      "id": "04-code",
+      "say": "Every shape you see is code, rendered to video frame by frame.",
+      "keywords": [
+        "code"
+      ],
+      "visual": "Shapes orbit a giant </> that slams on \"code\"; a frame counter runs.",
+      "sfx": [
+        {
+          "sound": "whoosh-snap",
+          "at": 0.05,
+          "volume": 0.5,
+          "note": "shapes enter"
+        },
+        {
+          "sound": "impact-trailer-short",
+          "word": "code,",
+          "volume": 0.6,
+          "note": "</> slams"
+        },
+        {
+          "sound": "tick",
+          "word": "frame",
+          "volume": 0.6,
+          "note": "counter"
+        }
+      ]
+    },
+    {
+      "id": "05-end",
+      "say": "Your turn: write five lines, and ask your AI to make the video.",
+      "keywords": [
+        "Your turn"
+      ],
+      "hold": 0.6,
+      "visual": "YOUR TURN slams; five empty lines with a cursor; a play button pops on \"video\".",
+      "sfx": [
+        {
+          "sound": "impact-soft",
+          "word": "Your",
+          "volume": 0.7,
+          "note": "YOUR TURN"
+        },
+        {
+          "sound": "success-tones",
+          "word": "video.",
+          "volume": 0.55,
+          "note": "play button"
+        }
+      ]
+    }
+  ]
+}

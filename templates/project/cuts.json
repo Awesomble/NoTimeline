@@ -1,0 +1,16 @@
+{
+  "title": "{{TITLE}}",
+  "mood": "upbeat",
+  "hook": {
+    "throw": "",
+    "keyword": "",
+    "posterTitle": "",
+    "posterHook": "",
+    "keyVisual": ""
+  },
+  "cuts": [
+    { "id": "01-hook", "say": "", "keywords": [], "visual": "", "sfx": [] },
+    { "id": "02-answer", "say": "", "keywords": [], "visual": "", "sfx": [] },
+    { "id": "03-end", "say": "", "keywords": [], "visual": "", "sfx": [] }
+  ]
+}

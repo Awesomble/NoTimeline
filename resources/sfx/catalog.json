@@ -1,0 +1,699 @@
+{
+  "license": "CC0-1.0",
+  "note": "Every file here is CC0 (public domain dedication): no credit needed, commercial use allowed. Files were trimmed, levelled to about -1 dBFS peak and converted to 48 kHz WAV.",
+  "sounds": [
+    {
+      "id": "whoosh-quick",
+      "file": "whoosh-quick.wav",
+      "category": "whoosh",
+      "use": "fast element entrance/exit",
+      "duration": 0.438,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Psykoosiossi",
+        "original": "Freesound 400372",
+        "url": "https://freesound.org/s/400372/"
+      }
+    },
+    {
+      "id": "whoosh-stereo",
+      "file": "whoosh-stereo.wav",
+      "category": "whoosh",
+      "use": "big sweep, scene change",
+      "duration": 2.024,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "xkeril",
+        "original": "Freesound 701104",
+        "url": "https://freesound.org/s/701104/"
+      }
+    },
+    {
+      "id": "whoosh-air",
+      "file": "whoosh-air.wav",
+      "category": "whoosh",
+      "use": "light airy pass",
+      "duration": 0.426,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "qubodup",
+        "original": "Freesound 60013",
+        "url": "https://freesound.org/s/60013/"
+      }
+    },
+    {
+      "id": "whoosh-snap",
+      "file": "whoosh-snap.wav",
+      "category": "whoosh",
+      "use": "snappy cut or slide-in",
+      "duration": 0.38,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "florianreichelt",
+        "original": "Freesound 683101",
+        "url": "https://freesound.org/s/683101/"
+      }
+    },
+    {
+      "id": "whoosh-low-short",
+      "file": "whoosh-low-short.wav",
+      "category": "whoosh",
+      "use": "deep heavy object passing",
+      "duration": 0.65,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kinoton",
+        "original": "Freesound 558826",
+        "url": "https://freesound.org/s/558826/"
+      }
+    },
+    {
+      "id": "impact-punch",
+      "file": "impact-punch.wav",
+      "category": "impact",
+      "use": "object lands, stamp, punchline",
+      "duration": 0.43,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "impact-sounds",
+        "original": "impactPunch_medium_000",
+        "url": "https://kenney.nl/assets/impact-sounds"
+      }
+    },
+    {
+      "id": "impact-soft",
+      "file": "impact-soft.wav",
+      "category": "impact",
+      "use": "soft landing, card settles",
+      "duration": 0.569,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "impact-sounds",
+        "original": "impactSoft_heavy_001",
+        "url": "https://kenney.nl/assets/impact-sounds"
+      }
+    },
+    {
+      "id": "impact-metal",
+      "file": "impact-metal.wav",
+      "category": "impact",
+      "use": "metal hit, lock, hard stop",
+      "duration": 0.204,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "impact-sounds",
+        "original": "impactMetal_heavy_003",
+        "url": "https://kenney.nl/assets/impact-sounds"
+      }
+    },
+    {
+      "id": "sub-drop-short",
+      "file": "sub-drop-short.wav",
+      "category": "impact",
+      "use": "low boom under a reveal",
+      "duration": 0.45,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "AlexLane",
+        "original": "Freesound 475005",
+        "url": "https://freesound.org/s/475005/"
+      }
+    },
+    {
+      "id": "impact-trailer-short",
+      "file": "impact-trailer-short.wav",
+      "category": "impact",
+      "use": "cinematic reveal hit",
+      "duration": 0.5,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "harrisonlace",
+        "original": "Freesound 816376",
+        "url": "https://freesound.org/s/816376/"
+      }
+    },
+    {
+      "id": "brick-land",
+      "file": "brick-land.wav",
+      "category": "impact",
+      "use": "heavy stone or block lands",
+      "duration": 0.805,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "impact-sounds",
+        "original": "impactMining_002",
+        "url": "https://kenney.nl/assets/impact-sounds"
+      }
+    },
+    {
+      "id": "riser-short",
+      "file": "riser-short.wav",
+      "category": "riser",
+      "use": "short build before a reveal",
+      "duration": 0.9,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "InMotionAudio",
+        "original": "Freesound 676333",
+        "url": "https://freesound.org/s/676333/"
+      }
+    },
+    {
+      "id": "riser-impact-short",
+      "file": "riser-impact-short.wav",
+      "category": "riser",
+      "use": "build + hit in one",
+      "duration": 0.8,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "AudioPapkin",
+        "original": "Freesound 511876",
+        "url": "https://freesound.org/s/511876/"
+      }
+    },
+    {
+      "id": "downlifter",
+      "file": "downlifter.wav",
+      "category": "riser",
+      "use": "tension falling away, outro",
+      "duration": 4.029,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "reathance",
+        "original": "Freesound 482146",
+        "url": "https://freesound.org/s/482146/"
+      }
+    },
+    {
+      "id": "pop-pluck",
+      "file": "pop-pluck.wav",
+      "category": "pop",
+      "use": "small item pops in",
+      "duration": 0.097,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "pluck_001",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "pop-drop",
+      "file": "pop-drop.wav",
+      "category": "pop",
+      "use": "bubble/drop pop-in",
+      "duration": 0.127,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "drop_002",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "pop-bubble",
+      "file": "pop-bubble.wav",
+      "category": "pop",
+      "use": "playful bubble pop",
+      "duration": 0.37,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "OGMeek",
+        "original": "Freesound 59978",
+        "url": "https://freesound.org/s/59978/"
+      }
+    },
+    {
+      "id": "pop-drop-low",
+      "file": "pop-drop-low.wav",
+      "category": "pop",
+      "use": "round low pop-in",
+      "duration": 0.188,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "drop_003",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "click",
+      "file": "click.wav",
+      "category": "ui",
+      "use": "button, cursor click",
+      "duration": 0.097,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "click_001",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "tick",
+      "file": "tick.wav",
+      "category": "ui",
+      "use": "counter tick, count-up step",
+      "duration": 0.02,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "tick_002",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "select",
+      "file": "select.wav",
+      "category": "ui",
+      "use": "highlight/select",
+      "duration": 0.04,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "select_002",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "toggle",
+      "file": "toggle.wav",
+      "category": "ui",
+      "use": "toggle switch",
+      "duration": 0.127,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "toggle_001",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "switch",
+      "file": "switch.wav",
+      "category": "ui",
+      "use": "switch flip",
+      "duration": 0.167,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "switch_002",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "typing",
+      "file": "typing.wav",
+      "category": "ui",
+      "use": "keyboard typing",
+      "duration": 1.6,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Trollarch2",
+        "original": "Freesound 331656",
+        "url": "https://freesound.org/s/331656/"
+      }
+    },
+    {
+      "id": "glitch",
+      "file": "glitch.wav",
+      "category": "ui",
+      "use": "digital glitch, error flash",
+      "duration": 0.929,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "JW_Audio",
+        "original": "Freesound 832725",
+        "url": "https://freesound.org/s/832725/"
+      }
+    },
+    {
+      "id": "question",
+      "file": "question.wav",
+      "category": "ui",
+      "use": "curious/question beat",
+      "duration": 0.333,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "question_002",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "confirm",
+      "file": "confirm.wav",
+      "category": "result",
+      "use": "correct, approved",
+      "duration": 0.488,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "confirmation_004",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "error",
+      "file": "error.wav",
+      "category": "result",
+      "use": "wrong, denied",
+      "duration": 0.165,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "error_002",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "ding-glass",
+      "file": "ding-glass.wav",
+      "category": "result",
+      "use": "light ding, small win",
+      "duration": 0.257,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "glass_001",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "chime-up",
+      "file": "chime-up.wav",
+      "category": "result",
+      "use": "rising chime, unlock",
+      "duration": 0.38,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "interface-sounds",
+        "original": "maximize_006",
+        "url": "https://kenney.nl/assets/interface-sounds"
+      }
+    },
+    {
+      "id": "success-tones",
+      "file": "success-tones.wav",
+      "category": "result",
+      "use": "three-tone success",
+      "duration": 0.54,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "digital-audio",
+        "original": "threeTone1",
+        "url": "https://kenney.nl/assets/digital-audio"
+      }
+    },
+    {
+      "id": "notify-tones",
+      "file": "notify-tones.wav",
+      "category": "result",
+      "use": "notification",
+      "duration": 0.41,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "digital-audio",
+        "original": "twoTone1",
+        "url": "https://kenney.nl/assets/digital-audio"
+      }
+    },
+    {
+      "id": "powerup",
+      "file": "powerup.wav",
+      "category": "result",
+      "use": "upgrade, level up",
+      "duration": 0.413,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "digital-audio",
+        "original": "powerUp7",
+        "url": "https://kenney.nl/assets/digital-audio"
+      }
+    },
+    {
+      "id": "bell-small",
+      "file": "bell-small.wav",
+      "category": "result",
+      "use": "small bell ring",
+      "duration": 2.22,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "JohnsonBrandEditing",
+        "original": "Freesound 173932",
+        "url": "https://freesound.org/s/173932/"
+      }
+    },
+    {
+      "id": "card-slide",
+      "file": "card-slide.wav",
+      "category": "material",
+      "use": "card or paper slides",
+      "duration": 0.493,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "casino-audio",
+        "original": "card",
+        "url": "https://kenney.nl/assets/casino-audio"
+      }
+    },
+    {
+      "id": "card-place",
+      "file": "card-place.wav",
+      "category": "material",
+      "use": "card placed on table",
+      "duration": 0.603,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "casino-audio",
+        "original": "card",
+        "url": "https://kenney.nl/assets/casino-audio"
+      }
+    },
+    {
+      "id": "card-fan",
+      "file": "card-fan.wav",
+      "category": "material",
+      "use": "cards fan out",
+      "duration": 0.721,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "casino-audio",
+        "original": "card",
+        "url": "https://kenney.nl/assets/casino-audio"
+      }
+    },
+    {
+      "id": "page-flip",
+      "file": "page-flip.wav",
+      "category": "material",
+      "use": "page turn",
+      "duration": 0.66,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "rpg-audio",
+        "original": "bookFlip1",
+        "url": "https://kenney.nl/assets/rpg-audio"
+      }
+    },
+    {
+      "id": "paper-tear",
+      "file": "paper-tear.wav",
+      "category": "material",
+      "use": "paper rips",
+      "duration": 0.76,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "keweldog",
+        "original": "Freesound 181773",
+        "url": "https://freesound.org/s/181773/"
+      }
+    },
+    {
+      "id": "coins",
+      "file": "coins.wav",
+      "category": "material",
+      "use": "coins handled, money",
+      "duration": 0.747,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "rpg-audio",
+        "original": "handleCoins",
+        "url": "https://kenney.nl/assets/rpg-audio"
+      }
+    },
+    {
+      "id": "stamp-rubber",
+      "file": "stamp-rubber.wav",
+      "category": "material",
+      "use": "rubber stamp",
+      "duration": 0.75,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "I.fekry",
+        "original": "Freesound 470710",
+        "url": "https://freesound.org/s/470710/"
+      }
+    },
+    {
+      "id": "glass-tap",
+      "file": "glass-tap.wav",
+      "category": "material",
+      "use": "glass tap",
+      "duration": 0.147,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "impact-sounds",
+        "original": "impactGlass_light_000",
+        "url": "https://kenney.nl/assets/impact-sounds"
+      }
+    },
+    {
+      "id": "wood-tap",
+      "file": "wood-tap.wav",
+      "category": "material",
+      "use": "wood knock",
+      "duration": 0.107,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "impact-sounds",
+        "original": "impactWood_light_000",
+        "url": "https://kenney.nl/assets/impact-sounds"
+      }
+    },
+    {
+      "id": "door-open",
+      "file": "door-open.wav",
+      "category": "material",
+      "use": "door opens",
+      "duration": 0.87,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "rpg-audio",
+        "original": "doorOpen_1",
+        "url": "https://kenney.nl/assets/rpg-audio"
+      }
+    },
+    {
+      "id": "lock-click",
+      "file": "lock-click.wav",
+      "category": "material",
+      "use": "latch/lock click",
+      "duration": 0.39,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "rpg-audio",
+        "original": "metalClick",
+        "url": "https://kenney.nl/assets/rpg-audio"
+      }
+    },
+    {
+      "id": "heartbeat",
+      "file": "heartbeat.wav",
+      "category": "misc",
+      "use": "tension, suspense",
+      "duration": 2.4,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "michorvath",
+        "original": "Freesound 273150",
+        "url": "https://freesound.org/s/273150/"
+      }
+    },
+    {
+      "id": "drumroll",
+      "file": "drumroll.wav",
+      "category": "misc",
+      "use": "build-up before an answer",
+      "duration": 1.43,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "laffik",
+        "original": "Freesound 667762",
+        "url": "https://freesound.org/s/667762/"
+      }
+    },
+    {
+      "id": "crash",
+      "file": "crash.wav",
+      "category": "misc",
+      "use": "cymbal crash, big reveal",
+      "duration": 1.64,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "DreStortion",
+        "original": "Freesound 493687",
+        "url": "https://freesound.org/s/493687/"
+      }
+    },
+    {
+      "id": "rewind",
+      "file": "rewind.wav",
+      "category": "misc",
+      "use": "rewind, go back in time",
+      "duration": 2.56,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "TasmanianPower",
+        "original": "Freesound 162493",
+        "url": "https://freesound.org/s/162493/"
+      }
+    },
+    {
+      "id": "step",
+      "file": "step.wav",
+      "category": "misc",
+      "use": "footstep",
+      "duration": 0.1,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Kenney",
+        "pack": "impact-sounds",
+        "original": "footstep_concrete_000",
+        "url": "https://kenney.nl/assets/impact-sounds"
+      }
+    },
+    {
+      "id": "vroom",
+      "file": "vroom.wav",
+      "category": "misc",
+      "use": "engine rev, vehicle leaves",
+      "duration": 1.7,
+      "license": "CC0-1.0",
+      "source": {
+        "by": "Janosch-JR",
+        "original": "Freesound 484191",
+        "url": "https://freesound.org/s/484191/"
+      }
+    }
+  ]
+}

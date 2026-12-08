@@ -1,0 +1,53 @@
+<template>
+<style>
+#f02{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+#f02-bg{position:absolute;inset:0;background:var(--bg);background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:40px 40px}
+#f02-five{position:absolute;left:104px;top:300px;width:330px;height:470px;display:block;font-size:440px;line-height:1;color:transparent;-webkit-text-stroke:6px var(--accent)}
+#f02-fill{position:absolute;left:104px;top:300px;width:330px;height:470px;display:block;font-size:440px;line-height:1;color:var(--accent);transform-origin:50% 60%}
+#f02-plain,#f02-lines{position:absolute;left:440px;width:440px;display:block;font-size:128px;color:var(--ink)}
+#f02-plain{top:420px}
+#f02-lines{top:560px}
+#f02-card{position:absolute;left:110px;top:820px;width:860px;height:470px;border-radius:36px;background:var(--ink);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#f02-tab{position:absolute;left:36px;top:30px;height:64px;padding:0 26px;border-radius:32px;background:var(--accent2);color:var(--ink);font-size:36px;display:flex;align-items:center}
+.f02-row{position:absolute;left:36px;width:790px;height:56px;overflow:hidden}
+.f02-row b{position:absolute;left:0;top:0;width:52px;font-size:38px;line-height:56px;color:#5F6670;font-weight:800}
+.f02-row span{position:absolute;left:66px;top:0;width:720px;font-size:36px;line-height:56px;color:var(--bg);font-weight:700;white-space:nowrap}
+.f02-row i{position:absolute;left:60px;top:0;width:740px;height:56px;background:var(--ink);display:block}
+</style>
+<div id="f02" data-composition-id="02-script" data-start="0" data-duration="2.95" data-width="1080" data-height="1920">
+  <div id="f02-bg"></div>
+  <div id="f02-five" class="t-num">5</div>
+  <div id="f02-fill" class="t-num">5</div>
+  <div id="f02-plain" class="t-head">PLAIN</div>
+  <div id="f02-lines" class="t-head">LINES</div>
+  <div id="f02-card">
+    <div id="f02-tab" class="t-label">cuts.json</div>
+    <div class="f02-row" style="top:124px"><b>1</b><span>Still editing shorts on a timeline?…</span><i></i></div>
+    <div class="f02-row" style="top:192px"><b>2</b><span>It began as five plain lines of text…</span><i></i></div>
+    <div class="f02-row" style="top:260px"><b>3</b><span>A free voice model read them out…</span><i></i></div>
+    <div class="f02-row" style="top:328px"><b>4</b><span>Every shape you see is code…</span><i></i></div>
+    <div class="f02-row" style="top:396px"><b>5</b><span>Your turn: write five lines…</span><i></i></div>
+  </div>
+</div>
+<script>(()=>{
+  const at = (w, n) => window.__at('02-script', w, n), D = window.__dur('02-script');
+  const F = at('five'), P = at('plain'), L = at('lines');
+  const tl = gsap.timeline({paused:true});
+  // 0: the card is already on screen and settling; the outlined 5 waits for its word
+  tl.fromTo('#f02-card', {y:140, rotation:3}, {y:0, rotation:0, duration:0.45, ease:'back.out(1.6)'}, 0);
+  tl.fromTo('#f02-five', {x:-40}, {x:0, duration:0.5, ease:'power3.out'}, 0);
+  // "five": the filled 5 slams onto its outline
+  tl.fromTo('#f02-fill', {opacity:0, scale:1.9}, {opacity:1, scale:1, duration:0.16, ease:'power4.in'}, F - 0.06);
+  tl.to('#f02-fill', {scale:0.96, duration:0.05}, F + 0.1);
+  tl.to('#f02-fill', {scale:1, duration:0.18, ease:'power2.out'}, F + 0.15);
+  // "plain" · "lines"
+  tl.fromTo('#f02-plain', {opacity:0, x:80}, {opacity:1, x:0, duration:0.22, ease:'power3.out'}, P - 0.02);
+  tl.fromTo('#f02-lines', {opacity:0, x:80}, {opacity:1, x:0, duration:0.22, ease:'power3.out'}, L - 0.04);
+  // from "lines" to the end: the five lines type in, one after another (a cover slides off each row)
+  const each = Math.max(0.12, Math.min(0.24, (D - 0.5 - L) / 5));
+  tl.fromTo('.f02-row i', {x:0}, {x:760, duration:0.42, ease:'power1.inOut', stagger:each}, L);
+  tl.set({}, {}, D);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["02-script"] = tl;
+})();</script>
+</template>

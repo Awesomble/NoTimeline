@@ -1,0 +1,19 @@
+# secrets
+.env.local
+.env
+
+# installed at setup
+.venv/
+.cache/
+vendor/
+node_modules/
+
+# your videos (remove these two lines if you want to version your projects)
+projects/*
+!projects/.gitkeep
+
+# generated
+**/.hyperframes/
+**/output/
+.DS_Store
+__pycache__/

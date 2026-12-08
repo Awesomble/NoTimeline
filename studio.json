@@ -1,0 +1,66 @@
+{
+  "language": "en",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60
+  },
+  "voice": {
+    "provider": "none",
+    "cast": {
+      "narrator": "af_heart"
+    },
+    "speed": 1,
+    "tempo": 1.1,
+    "elevenlabs": {
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "images": {
+    "provider": "none",
+    "codex": {
+      "model": ""
+    },
+    "openai": {
+      "model": "gpt-image-2",
+      "size": "1088x1920",
+      "quality": "high"
+    },
+    "gemini": {
+      "model": "gemini-3.1-flash-image",
+      "imageSize": "2K"
+    }
+  },
+  "clips": {
+    "provider": "none"
+  },
+  "captions": {
+    "language": "",
+    "second": "",
+    "words": "transcribe",
+    "maxWords": 4,
+    "maxChars": 24,
+    "top": 1330
+  },
+  "brand": {
+    "colors": {
+      "bg": "#0E1116",
+      "ink": "#F7F4EC",
+      "accent": "#FFD23F",
+      "accent2": "#3A86FF",
+      "alert": "#FF5964",
+      "muted": "#9AA3AF"
+    },
+    "font": "InterVariable.woff2",
+    "fontFamily": "Inter",
+    "cjkFont": "Pretendard-Black.otf",
+    "cjkFontFamily": "Pretendard"
+  },
+  "audio": {
+    "voiceLufs": -16,
+    "bgmLufs": -31,
+    "sfxVolume": 0.6
+  },
+  "hyperframes": "0.9.68",
+  "gsap": "3.15.1"
+}

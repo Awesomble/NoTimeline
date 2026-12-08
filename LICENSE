@@ -1,0 +1,55 @@
+NoTimeline License 1.0
+
+Copyright (c) 2026 Awesomble. All rights reserved, except as granted below.
+
+"Software" means the source code, scripts, templates, skills, documentation and
+example files in this repository, except the third-party files listed in
+THIRD_PARTY.md, which are licensed under their own terms.
+
+1. Use, including commercial use. You may download, install, run and use the
+   Software for any purpose, including commercial purposes.
+
+2. What you make is yours. Videos, images, scripts, captions, upload copy and
+   other content you create with the Software, and your own projects (the
+   files in projects/, even when started from the templates or the example),
+   belong to you. You may use, publish and sell them without restriction from
+   this license.
+
+3. Your own changes. You may modify the Software and use modified copies
+   yourself or within your organization, including for commercial purposes.
+
+4. Sharing exact copies. You may share exact, unmodified copies of the
+   Software free of charge, with this license and the copyright notice
+   included. Linking to the official repository is always allowed.
+
+5. Not allowed. Except as stated in section 6, you may not:
+   (a) distribute, publish or otherwise make available a modified version of
+       the Software, or any work that contains or is derived from substantial
+       parts of it;
+   (b) sell, rent, lease or sublicense the Software itself, modified or not,
+       or offer it to others as a hosted or managed service;
+   (c) remove or alter this license or the copyright notice.
+
+6. Contributions. You may keep a public fork on GitHub solely to propose
+   changes to the official repository through pull requests. By submitting a
+   contribution you grant the copyright holder a perpetual, worldwide,
+   royalty-free, irrevocable license to use, modify, distribute and sublicense
+   it under any terms.
+
+7. Third-party material. The files listed in THIRD_PARTY.md (sound effects,
+   music, fonts, icons) and the software downloaded during setup are licensed
+   by their own authors. Nothing in this license restricts what their licenses
+   allow.
+
+8. Termination. If you break these terms, your rights under this license end
+   automatically. Content you created before that (section 2) stays yours.
+
+9. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+   EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+   USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For any other permission, open an issue in the official repository.

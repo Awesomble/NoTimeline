@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width={{WIDTH}}, height={{HEIGHT}}">
+  <title>{{TITLE}}</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+{{FONT_FACES}}
+    :root{{{VARS}}}
+    * {box-sizing:border-box}
+    html,body {margin:0;width:{{WIDTH}}px;height:{{HEIGHT}}px;overflow:hidden;background:var(--bg)}
+    #root {position:relative;width:{{WIDTH}}px;height:{{HEIGHT}}px;overflow:hidden;font-family:{{FAMILY}},sans-serif;color:var(--ink);font-weight:600}
+    #root-bg {position:absolute;inset:0;background:var(--bg)}
+    /* type roles — every frame can use these */
+    .t-poster{font-weight:900;line-height:.9;letter-spacing:-.045em}
+    .t-head{font-weight:800;line-height:1.02;letter-spacing:-.03em}
+    .t-body{font-weight:600;line-height:1.25}
+    .t-num{font-weight:900;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.03em}
+    .t-label{font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+    :lang(ko) {word-break:keep-all} /* Korean breaks lines between words, never inside one */
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{WIDTH}}" data-height="{{HEIGHT}}">
+    <div id="root-bg"></div>
+    <!-- tracks:start — written by pipeline/assemble.mjs, do not edit by hand -->
+    <!-- tracks:end -->
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = gsap.timeline({paused:true});
+  </script>
+</body>
+</html>

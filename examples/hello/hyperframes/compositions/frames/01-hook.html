@@ -1,0 +1,59 @@
+<template>
+<style>
+#f01{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+#f01-bg{position:absolute;inset:0;background:var(--bg)}
+#f01-all{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 40%}
+#f01-field{position:absolute;left:-300px;top:300px;width:1700px;height:1560px}
+.f01-track{position:absolute;left:0;width:1700px;height:124px;border-radius:16px;background:rgba(255,255,255,.045)}
+.f01-clip{position:absolute;top:12px;height:100px;border-radius:14px;display:block}
+#f01-head{position:absolute;left:0;top:-60px;width:8px;height:1680px;background:var(--alert);box-shadow:0 0 28px var(--alert)}
+#f01-shade{position:absolute;left:0;top:0;width:1080px;height:1100px;background:linear-gradient(180deg,rgba(14,17,22,.96) 0%,rgba(14,17,22,.86) 45%,rgba(14,17,22,0) 100%)}
+#f01-title{position:absolute;left:110px;top:250px;width:920px;display:block;font-size:118px;color:var(--accent)}
+#f01-hook{position:absolute;left:104px;top:396px;width:900px;display:block;font-size:220px;color:var(--ink);transform-origin:20% 50%;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#f01-hook span{display:block}
+#f01-stamp{position:absolute;left:478px;top:880px;width:400px;height:150px;display:flex;align-items:center;justify-content:center;border:10px solid var(--alert);border-radius:22px;color:var(--alert);font-size:92px;background:rgba(14,17,22,.88)}
+</style>
+<div id="f01" data-composition-id="01-hook" data-start="0" data-duration="3.683" data-width="1080" data-height="1920">
+  <div id="f01-bg"></div>
+  <div id="f01-all">
+    <div id="f01-field">
+      <div class="f01-track" style="top:0"><i class="f01-clip" style="left:40px;width:420px;background:var(--accent2)"></i><i class="f01-clip" style="left:480px;width:260px;background:var(--accent)"></i><i class="f01-clip" style="left:760px;width:520px;background:var(--accent2)"></i><i class="f01-clip" style="left:1300px;width:300px;background:var(--alert)"></i></div>
+      <div class="f01-track" style="top:140px"><i class="f01-clip" style="left:160px;width:300px;background:var(--alert)"></i><i class="f01-clip" style="left:480px;width:640px;background:var(--muted)"></i><i class="f01-clip" style="left:1140px;width:380px;background:var(--accent)"></i></div>
+      <div class="f01-track" style="top:280px"><i class="f01-clip" style="left:0;width:240px;background:var(--accent)"></i><i class="f01-clip" style="left:260px;width:360px;background:var(--accent2)"></i><i class="f01-clip" style="left:640px;width:200px;background:var(--alert)"></i><i class="f01-clip" style="left:860px;width:700px;background:var(--accent2)"></i></div>
+      <div class="f01-track" style="top:420px"><i class="f01-clip" style="left:90px;width:560px;background:var(--muted)"></i><i class="f01-clip" style="left:670px;width:300px;background:var(--accent)"></i><i class="f01-clip" style="left:990px;width:420px;background:var(--alert)"></i></div>
+      <div class="f01-track" style="top:560px"><i class="f01-clip" style="left:20px;width:330px;background:var(--accent2)"></i><i class="f01-clip" style="left:370px;width:250px;background:var(--alert)"></i><i class="f01-clip" style="left:640px;width:480px;background:var(--accent)"></i><i class="f01-clip" style="left:1140px;width:420px;background:var(--muted)"></i></div>
+      <div class="f01-track" style="top:700px"><i class="f01-clip" style="left:200px;width:700px;background:var(--accent)"></i><i class="f01-clip" style="left:920px;width:340px;background:var(--accent2)"></i></div>
+      <div class="f01-track" style="top:840px"><i class="f01-clip" style="left:60px;width:280px;background:var(--alert)"></i><i class="f01-clip" style="left:360px;width:460px;background:var(--accent2)"></i><i class="f01-clip" style="left:840px;width:260px;background:var(--accent)"></i><i class="f01-clip" style="left:1120px;width:480px;background:var(--alert)"></i></div>
+      <div class="f01-track" style="top:980px"><i class="f01-clip" style="left:130px;width:380px;background:var(--muted)"></i><i class="f01-clip" style="left:530px;width:540px;background:var(--alert)"></i><i class="f01-clip" style="left:1090px;width:300px;background:var(--accent2)"></i></div>
+      <div class="f01-track" style="top:1120px"><i class="f01-clip" style="left:0;width:500px;background:var(--accent2)"></i><i class="f01-clip" style="left:520px;width:300px;background:var(--accent)"></i><i class="f01-clip" style="left:840px;width:620px;background:var(--muted)"></i></div>
+      <div class="f01-track" style="top:1260px"><i class="f01-clip" style="left:100px;width:260px;background:var(--accent)"></i><i class="f01-clip" style="left:380px;width:520px;background:var(--accent2)"></i><i class="f01-clip" style="left:920px;width:380px;background:var(--alert)"></i></div>
+      <div id="f01-head"></div>
+    </div>
+    <div id="f01-shade"></div>
+    <div id="f01-title" class="t-head">NO TIMELINE</div>
+    <div id="f01-hook" class="t-poster"><span>NEVER</span><span>EDITED</span></div>
+    <div id="f01-stamp" class="t-num">0 EDITS</div>
+  </div>
+</div>
+<script>(()=>{
+  const at = (w, n) => window.__at('01-hook', w, n), D = window.__dur('01-hook');
+  const N = at('never');                                   // the keyword — everything hits here
+  const tl = gsap.timeline({paused:true});
+  // 0 → "never": the timeline (key visual) is already moving — it drifts left, the playhead sweeps right. Text stays still.
+  tl.fromTo('#f01-field', {x:0, rotation:-9}, {x:-260, rotation:-9, duration:Math.max(0.5, N), ease:'none'}, 0);
+  tl.fromTo('#f01-head', {x:420}, {x:1180, duration:Math.max(0.5, N), ease:'power1.inOut'}, 0);
+  // "never": every clip falls off the timeline, the hook takes the hit, the stamp lands
+  tl.to('.f01-clip', {y:(i)=>1500 + (i % 5) * 90, rotation:(i)=>((i * 37) % 70) - 35, opacity:0, duration:0.75, ease:'power2.in', stagger:{each:0.012, from:'center'}}, N - 0.04);
+  tl.to('#f01-head', {opacity:0, duration:0.2}, N - 0.04);
+  tl.fromTo('#f01-hook', {scale:1}, {scale:1.07, duration:0.08, ease:'power2.out'}, N - 0.02);
+  tl.to('#f01-hook', {scale:1, duration:0.3, ease:'power2.out'}, N + 0.06);
+  tl.fromTo('#f01-stamp', {opacity:0, scale:2.3, rotation:-8}, {opacity:1, scale:1, rotation:-8, duration:0.16, ease:'power4.in'}, N - 0.04);
+  tl.to('#f01-stamp', {scale:0.95, duration:0.05, ease:'power1.out'}, N + 0.12);
+  tl.to('#f01-stamp', {scale:1, duration:0.18, ease:'power2.out'}, N + 0.17);
+  // the last 0.36 s: push into the next cut
+  tl.to('#f01-all', {scale:1.14, opacity:0, duration:0.36, ease:'power2.in'}, D - 0.36);
+  tl.set({}, {}, D);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["01-hook"] = tl;
+})();</script>
+</template>

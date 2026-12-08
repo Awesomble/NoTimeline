@@ -1,0 +1,16 @@
+{
+  "license": "CC0-1.0",
+  "note": "Every track here is CC0 (public domain dedication): no credit needed, commercial use allowed. Re-encoded to 128 kbps MP3 with tags removed. pipeline/audio.mjs picks one by mood, skips the quiet intro and cuts it to the video length.",
+  "tracks": [
+    { "id": "goodnightmare", "file": "goodnightmare.mp3", "title": "Goodnightmare", "composer": "Kevin MacLeod", "moods": ["upbeat", "modern", "explainer"], "energy": 4, "source": "FreePD (Electronic)", "url": "https://web.archive.org/web/20241217205507/https://www.freepd.com/electronic.php" },
+    { "id": "arpent", "file": "arpent.mp3", "title": "Arpent", "composer": "Kevin MacLeod", "moods": ["upbeat", "tech", "inspiring"], "energy": 4, "source": "FreePD (Electronic)", "url": "https://web.archive.org/web/20241217205507/https://www.freepd.com/electronic.php" },
+    { "id": "wednesday-night", "file": "wednesday-night.mp3", "title": "Wednesday Night [Funk Fusion]", "composer": "Zane Little Music", "moods": ["upbeat", "chill", "funk"], "energy": 3, "source": "OpenGameArt", "url": "https://opengameart.org/content/wednesday-night-funk-fusion" },
+    { "id": "swing-maching", "file": "swing-maching.mp3", "title": "Swing Maching", "composer": "Kevin MacLeod", "moods": ["playful", "comedic", "upbeat"], "energy": 5, "source": "FreePD (Misc)", "url": "https://web.archive.org/web/20241216000928/https://www.freepd.com/misc.php" },
+    { "id": "managing-mischief", "file": "managing-mischief.mp3", "title": "Managing Mischief", "composer": "Bryan Teoh", "moods": ["playful", "tension", "sneaky"], "energy": 2, "source": "FreePD (Comedy)", "url": "https://web.archive.org/web/20250104052211/https://www.freepd.com/comedy.php" },
+    { "id": "satin-danger", "file": "satin-danger.mp3", "title": "Satin Danger", "composer": "Kevin MacLeod", "moods": ["tension", "mystery", "dark"], "energy": 2, "source": "FreePD (Horror)", "url": "https://web.archive.org/web/20240222032655/https://www.freepd.com/horror.php" },
+    { "id": "driving-concern", "file": "driving-concern.mp3", "title": "Driving Concern", "composer": "Kevin MacLeod", "moods": ["serious", "news", "neutral"], "energy": 3, "source": "FreePD (Scoring)", "url": "https://web.archive.org/web/20240601125145/https://www.freepd.com/scoring.php" },
+    { "id": "study-and-relax", "file": "study-and-relax.mp3", "title": "Study and Relax", "composer": "Kevin MacLeod", "moods": ["calm", "lofi", "thoughtful"], "energy": 1, "source": "FreePD (Misc)", "url": "https://web.archive.org/web/20241216000928/https://www.freepd.com/misc.php" },
+    { "id": "wisdom-in-the-sun", "file": "wisdom-in-the-sun.mp3", "title": "Wisdom in the Sun", "composer": "Kevin MacLeod", "moods": ["calm", "warm", "thoughtful"], "energy": 2, "source": "FreePD (Misc)", "url": "https://web.archive.org/web/20240324104344/https://www.freepd.com/misc.php" },
+    { "id": "connecting-rainbows", "file": "connecting-rainbows.mp3", "title": "Connecting Rainbows", "composer": "Kevin MacLeod", "moods": ["emotional", "nostalgic", "gentle"], "energy": 1, "source": "FreePD (World)", "url": "https://web.archive.org/web/20240421060123/https://www.freepd.com/world.php" }
+  ]
+}

@@ -1,0 +1,9 @@
+description = "Make or fix a short vertical video: research, script, voice, frames, captions, sound, MP4 and upload copy."
+prompt = """
+Make the video the user asks for, following this guide from step 1 to step 6 without stopping for approval.
+Read only the stage file of the step you are in (.claude/skills/video/stages/).
+
+The user's request: {{args}}
+
+@{.claude/skills/video/SKILL.md}
+"""

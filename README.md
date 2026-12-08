@@ -1,0 +1,117 @@
+# NoTimeline
+
+**Script in, MP4 out — short vertical videos made by your AI agent, with no editing app.**
+
+You tell your AI coding agent — **Claude Code, Codex CLI (GPT) or Gemini CLI** — *"make a video about …"*. It researches the facts, writes the script, records the voice, designs every frame as HTML + GSAP motion graphics, adds burned-in captions, music and sound effects, renders a 1080×1920 MP4, and writes the upload copy. Everything runs from this folder; nothing needs a timeline.
+
+```
+① research → ② plan (hook, script, pictures) → ③ voice + timing → ④ frames, sound, captions → ⑤ render + review → ⑥ upload copy
+```
+
+What you get per video: `output/<slug>-v1.mp4` (1080×1920, 60 fps, voice + music + effects + captions), `.srt`, `cover.jpg`, `publish.md` (titles, captions, hashtags for YouTube Shorts, TikTok, Instagram).
+
+## Quick start
+
+1. Install **Node 22+** and **ffmpeg** — that's all the default needs. (Only if you choose the free Kokoro voice later: **Python 3.10+** or [uv](https://docs.astral.sh/uv/).)
+   macOS: `brew install node ffmpeg` · Ubuntu/Debian: `sudo apt install ffmpeg` + Node 22 from nodejs.org · Windows: use WSL (Ubuntu).
+2. Clone this repository and open the folder in your AI agent (see the table below).
+3. Say **"set this up"** (or `/setup`, `$setup` in Codex). The agent asks four questions — caption language, narration (engine or none), narration language, extra picture sources — and uses the free defaults for anything you skip. It installs what's needed and renders the example video to prove it works.
+4. Say **"make a video about \<your topic\>"**.
+
+Without an agent:
+
+```bash
+node pipeline/setup.mjs --defaults
+node pipeline/new.mjs hello --from examples/hello      # prints its number, e.g. 001
+node pipeline/build.mjs 001 --render
+```
+
+With the defaults the first run only downloads the HyperFrames renderer and a headless Chrome (~200 MB); the example renders in under a minute. Choosing a voice adds its model (Kokoro ~340 MB) and a Whisper model for word timing (~490 MB).
+
+## Use it with your AI
+
+| Agent | Start it in this folder | Then |
+|---|---|---|
+| **Claude Code** | `claude` | `/setup`, then `/video <topic>` — or just say it |
+| **Codex CLI** (GPT) | `codex --sandbox danger-full-access` — rendering starts a local Chrome, which Codex's default macOS sandbox stops (tested); setup also needs network | `$setup`, then `$video <topic>` — or just say it |
+| **Gemini CLI** | `gemini` — trust the folder when asked (`/trust`) | `/setup`, then `/video <topic>` — or just say it |
+| Cursor, Copilot, Windsurf… | open the folder | "Read AGENTS.md and set this up" |
+
+All of them read the same instructions (`AGENTS.md`, plus `CLAUDE.md` / `GEMINI.md`) and the same two skills. The scripts don't depend on any model.
+
+## Defaults and options
+
+| | Default (free, no account) | Options |
+|---|---|---|
+| Captions | English, word by word, keyword highlights | any language · subtitles in a different language from the voice · a second caption line (e.g. English + Korean) |
+| Narration | **none** — music, sound effects and word-by-word on-screen text; nothing to install | **Kokoro-82M** (free, on your computer) · **ElevenLabs** (API key) · **macOS say** |
+| Narration language | same as the captions | any language the voice supports (Korean: macOS `say` or ElevenLabs) |
+| Images | **none** — code-drawn graphics + CC0/public-domain photos found by `pipeline/photos.mjs` | **Codex CLI** with a ChatGPT plan · **OpenAI Images API** (key) · **Gemini API** image models (key) |
+| Clips | **none** — graphics and stills move with camera motion | **your own MP4s** (camera, stock you licensed, any generator) |
+| Format | 1080×1920 · 60 fps | `--fps 30`; size and brand colours in `studio.json` |
+
+Details, keys and how to add a provider: [docs/providers.md](docs/providers.md). Keys go in `.env.local` (copy [.env.example](.env.example)); it is git-ignored.
+
+## How the agent works
+
+The agent follows two skills in this repo:
+
+- [`.claude/skills/setup`](.claude/skills/setup/SKILL.md) — the four questions (caption language, narration, narration language, pictures), install, doctor, example render.
+- [`.claude/skills/video`](.claude/skills/video/SKILL.md) — the six steps, with the craft rules that matter most: **the first frame is a poster** (title + hook over a full-screen key visual), **the first line throws the stakes instead of asking a question**, the keyword lands at ~2 s with a visual change, a caption highlight and a sound, and every later key word gets the same treatment.
+
+Codex finds them in `.agents/skills/`, Gemini CLI in `.gemini/skills/` (also as `/setup` and `/video` commands) — all links to the same files — and every agent reads [AGENTS.md](AGENTS.md).
+
+The agent writes one HTML file per cut ([docs/frames.md](docs/frames.md)); the scripts in `pipeline/` do the deterministic parts:
+
+| Command | Does |
+|---|---|
+| `setup.mjs` · `doctor.mjs` | choose providers and install · check this computer |
+| `build.mjs <p> [--render]` | voice → timing → audio → captions → assemble → check (→ render → review) in one command |
+| `new.mjs <slug> [--from examples/<x>]` | a project folder: `cuts.json`, `README.md`, HyperFrames skeleton with your brand |
+| `photos.mjs <p> search "<thing>"` · `adopt` | CC0 / public-domain photos (Openverse + Wikimedia Commons), licence recorded |
+| `images.mjs <p> --as <name> --prompt "…"` | generated images (Codex, OpenAI or Gemini), prompt recorded |
+| `voice.mjs <p>` | synthesize each line; unchanged lines are never re-made |
+| `timing.mjs <p> [--show]` | cut lengths from the voice; every word's time (local Whisper) |
+| `audio.mjs <p> [--list]` | music by mood + sound-effect cues placed on spoken words |
+| `captions.mjs <p>` | word-by-word burned-in captions with keyword highlights |
+| `assemble.mjs <p>` | wire frames, voice, music, effects, captions into one composition |
+| `check.mjs <p>` | project rules + HyperFrames lint/check + a still sheet |
+| `render.mjs <p>` · `review.mjs <p>` | MP4 + SRT + cover, verified · stills from the MP4 for the final look |
+
+Rendering is done by [HyperFrames](https://hyperframes.heygen.com) (HTML → video, pinned in `studio.json`), animation by [GSAP](https://gsap.com).
+
+## Folders
+
+```
+.claude/skills/   setup + video skills (the agent's instructions)
+pipeline/         the scripts above (Node, no npm install)
+templates/        project skeleton and composition template
+examples/hello/   a complete 19 s example — script and five hand-written frames
+resources/        CC0 sound effects (51) and music (10), fonts (Inter, Pretendard), icons (Material Symbols)
+docs/             frames contract, safe zones, providers, troubleshooting
+projects/         your videos, one folder each (git-ignored)
+studio.json       your choices: language, voice, images, clips, brand, versions
+```
+
+## Licences
+
+**NoTimeline License** ([LICENSE](LICENSE)) — source-available, not open source:
+
+- ✅ Use it for anything, including commercial work. The videos and projects you make with it are yours.
+- ✅ Change it for your own use (you or your organization).
+- ✅ Share exact, unmodified copies for free, or link to this repository.
+- ❌ Publish or distribute a modified version, sell the tool itself, or run it as a service for others.
+- Pull requests are welcome through a GitHub fork.
+
+Bundled assets keep their own licences — all usable in videos without on-screen credit: sound effects and music CC0 ([resources/sfx/CREDITS.md](resources/sfx/CREDITS.md), [resources/music/CREDITS.md](resources/music/CREDITS.md)), fonts SIL OFL 1.1, icons Apache 2.0. HyperFrames, GSAP, Kokoro and Whisper are downloaded at setup under their own licences — see [THIRD_PARTY.md](THIRD_PARTY.md).
+
+You are responsible for the facts, pictures and sounds you add to your videos. The pipeline only adopts photos marked CC0 or public domain and records the source of every file in each project's README.
+
+## Limits
+
+- macOS and Linux. Windows through WSL.
+- Kokoro has no Korean voice (use macOS `say` or ElevenLabs). Word-by-word captions need a language that separates words with spaces; Japanese and Chinese need a font added and work best as subtitles (`sub`).
+- Tested end to end: Kokoro voice, macOS `say` voice (English and Korean), Korean captions with an English second line, no narration, photo search, rendering; driven by Claude Code and by Codex CLI. Gemini CLI was not run (its files follow Gemini CLI's documentation). The ElevenLabs, Codex image, OpenAI Images and Gemini image paths were written from their official documentation but not run when this was published — run one line or one image first.
+- The agent judges pictures from still sheets and checks sound by measurement and transcription; a person should still watch and listen before uploading.
+
+Troubleshooting: [docs/troubleshooting.md](docs/troubleshooting.md).

@@ -2,12 +2,12 @@
 <style>
 #f04{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
 #f04-bg{position:absolute;inset:0;background:var(--bg)}
-#f04-orbit{position:absolute;left:220px;top:400px;width:640px;height:640px}
+#f04-orbit{position:absolute;left:220px;top:400px;width:640px;height:640px;z-index:1}
 .f04-shape{position:absolute;display:block}
 #f04-circle{left:-70px;top:250px;width:140px;height:140px;border-radius:50%;background:var(--accent2)}
 #f04-square{left:481px;top:29px;width:130px;height:130px;border-radius:20px;background:var(--alert)}
 #f04-tri{left:466px;top:476px;width:0;height:0;border-left:80px solid transparent;border-right:80px solid transparent;border-bottom:140px solid var(--accent)}
-#f04-l,#f04-s,#f04-r{position:absolute;top:500px;height:420px;display:block;font-size:380px;line-height:1;color:var(--accent);text-align:center}
+#f04-l,#f04-s,#f04-r{position:absolute;top:500px;height:420px;display:block;font-size:380px;line-height:1;color:var(--accent);text-align:center;z-index:2}
 #f04-l{left:120px;width:260px}
 #f04-s{left:380px;width:260px}
 #f04-r{left:640px;width:260px}
@@ -21,9 +21,9 @@
     <i id="f04-square" class="f04-shape"></i>
     <i id="f04-tri" class="f04-shape"></i>
   </div>
-  <div id="f04-l" class="t-poster">&lt;</div>
-  <div id="f04-s" class="t-poster">/</div>
-  <div id="f04-r" class="t-poster">&gt;</div>
+  <div id="f04-l" class="t-poster" data-layout-allow-occlusion>&lt;</div>
+  <div id="f04-s" class="t-poster" data-layout-allow-occlusion>/</div>
+  <div id="f04-r" class="t-poster" data-layout-allow-occlusion>&gt;</div>
   <div id="f04-count" class="t-num">FRAME 0000</div>
   <div id="f04-sub" class="t-label">HTML + GSAP → MP4</div>
 </div>
@@ -31,7 +31,7 @@
   const at = (w, n) => window.__at('04-code', w, n), D = window.__dur('04-code');
   const C = at('code'), R = at('rendered');
   const tl = gsap.timeline({paused:true});
-  // 0: the shapes are already orbiting; the three pieces of </> close in and lock on "code"
+  // 0: the shapes are already orbiting behind the glyphs (z-index; passing behind them is intended — data-layout-allow-occlusion); the three pieces of </> close in and lock on "code"
   tl.fromTo('#f04-orbit', {rotation:0}, {rotation:150, duration:D, ease:'none'}, 0);
   tl.fromTo('.f04-shape', {rotation:0}, {rotation:-150, duration:D, ease:'none'}, 0);
   const fly = Math.max(0.4, C - 0.18);

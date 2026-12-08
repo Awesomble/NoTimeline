@@ -43,6 +43,7 @@ Rules that make or break a render:
 | Don't give an element a CSS `transform` and also tween it | set the start state in `fromTo` instead (`lint` rejects the conflict) |
 | Several tweens on one property: start with `fromTo`, follow with `to` | the first tween fixes the starting value. A **second** `fromTo` on the same element applies its from-values at load time and overwrites the first — give it `immediateRender:false`, or use `to` |
 | Something that appears later must be hidden from 0: set its start state with `fromTo` (from-values render at load), not with `to` | a `to` tween leaves the element in its CSS state — visible — until the tween starts; stray dots and rings showing at 0 s come from this |
+| Intentional layering or off-canvas motion: put the readable element above (`z-index`) and mark it `data-layout-allow-occlusion` / `data-layout-allow-overflow` | `hyperframes check` samples moments; a shape passing behind a glyph or an entrance from off-screen can be flagged as an error at one timing and not another — mark only what you checked on the sheet |
 | Move with transforms: `x`, `y`, `scale`, `rotation`, plus `opacity` | tweening `left`/`top`/`width`/`height` fails lint (`gsap_non_transform_motion`) and renders slower |
 | Never tween `display`/`visibility`; use `opacity` | the framework owns visibility |
 | No `<br>` in text — use block `<span>`s; transformed elements are blocks with a size | line breaks and inline transforms measure wrong |

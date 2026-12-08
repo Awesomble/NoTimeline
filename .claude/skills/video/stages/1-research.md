@@ -13,6 +13,10 @@ If the user gave no topic, ask for one — don't invent a topic. If `projects/` 
 3. **The surprising part** — the detail that makes the hook. It must be true; the hook is built on it.
 4. **What it looks like** — the real objects, places and actions the screen will show. Note which need a real photo.
 
+## Tools
+
+Find and read with your own web search plus `node pipeline/research.mjs` (read · search · suggest · dupe) — how to use them and their rules: `.claude/skills/research/SKILL.md` "1. Find and read". Before starting, `node pipeline/research.mjs dupe "<topic>"`.
+
 ## Sources
 
 - Primary first: the official page, the rule itself, the maker's spec, the operator's notice, the dataset. Then reputable reporting. Forums, blogs and videos are leads, not sources.

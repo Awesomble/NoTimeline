@@ -35,7 +35,7 @@ node pipeline/build.mjs 001 --render
 | **Gemini CLI** | `gemini` — trust the folder when asked (`/trust`) | `/setup`, then `/video <topic>` — or just say it |
 | Cursor, Copilot, Windsurf… | open the folder | "Read AGENTS.md and set this up" |
 
-All of them read the same instructions (`AGENTS.md`, plus `CLAUDE.md` / `GEMINI.md`) and the same two skills. The scripts don't depend on any model.
+All of them read the same instructions (`AGENTS.md`, plus `CLAUDE.md` / `GEMINI.md`) and the same three skills (setup, video, research). The scripts don't depend on any model.
 
 ## Defaults and options
 
@@ -46,6 +46,7 @@ All of them read the same instructions (`AGENTS.md`, plus `CLAUDE.md` / `GEMINI.
 | Narration language | same as the captions | any language the voice supports (Korean: macOS `say` or ElevenLabs) |
 | Images | **none** — code-drawn graphics + CC0/public-domain photos found by `pipeline/photos.mjs` | **Codex CLI** with a ChatGPT plan · **OpenAI Images API** (key) · **Gemini API** image models (key) |
 | Clips | **none** — graphics and stills move with camera motion | **your own MP4s** (camera, stock you licensed, any generator) |
+| Research | page reading, autocomplete, Wikipedia, your agent's own web search | **research add-on** (Agent Reach): web, Reddit, YouTube search — `bash setup.sh --research`, no admin rights |
 | Format | 1080×1920 · 60 fps | `--fps 30`; size and brand colours in `studio.json` |
 
 Details, keys and how to add a provider: [docs/providers.md](docs/providers.md). Keys go in `.env.local` (copy [.env.example](.env.example)); it is git-ignored.
@@ -55,6 +56,7 @@ Details, keys and how to add a provider: [docs/providers.md](docs/providers.md).
 The agent follows two skills in this repo:
 
 - [`.claude/skills/setup`](.claude/skills/setup/SKILL.md) — the four questions (caption language, narration, narration language, pictures), install, doctor, example render.
+- [`.claude/skills/research`](.claude/skills/research/SKILL.md) — finding and reading sources, what people search, topic cards ("give me 5 video ideas about …").
 - [`.claude/skills/video`](.claude/skills/video/SKILL.md) — the six steps, with the craft rules that matter most: **the first frame is a poster** (title + hook over a full-screen key visual), **the first line throws the stakes instead of asking a question**, the keyword lands at ~2 s with a visual change, a caption highlight and a sound, and every later key word gets the same treatment.
 
 Codex finds them in `.agents/skills/`, Gemini CLI in `.gemini/skills/` (also as `/setup` and `/video` commands) — all links to the same files — and every agent reads [AGENTS.md](AGENTS.md).
@@ -67,6 +69,7 @@ The agent writes one HTML file per cut ([docs/frames.md](docs/frames.md)); the s
 | `setup.mjs` · `doctor.mjs` | choose providers and install · check this computer |
 | `build.mjs <p> [--render]` | voice → timing → audio → captions → assemble → check (→ render → review) in one command |
 | `new.mjs <slug> [--from examples/<x>]` | a project folder: `cuts.json`, `README.md`, HyperFrames skeleton with your brand |
+| `research.mjs read <url>` · `search` · `suggest` · `dupe` | read pages as text, search (web/Reddit/YouTube with the add-on; Wikipedia always), what people type, your past topics |
 | `photos.mjs <p> search "<thing>"` · `adopt` | CC0 / public-domain photos (Openverse + Wikimedia Commons), licence recorded |
 | `images.mjs <p> --as <name> --prompt "…"` | generated images (Codex, OpenAI or Gemini), prompt recorded |
 | `voice.mjs <p>` | synthesize each line; unchanged lines are never re-made |

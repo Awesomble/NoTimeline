@@ -1,0 +1,6 @@
+description = "Research for a video: find and read sources, what people search, past topics, topic cards."
+prompt = """
+Follow this research guide. The user's request: {{args}}
+
+@{.claude/skills/research/SKILL.md}
+"""

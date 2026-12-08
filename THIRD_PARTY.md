@@ -21,5 +21,7 @@ These files and tools are not covered by the NoTimeline License; their own licen
 | Kokoro-82M voice model + kokoro-onnx | `pipeline/setup.mjs` (pip into `.venv`), model fetched by `hyperframes tts` | model: Apache License 2.0 per upstream (hexgrad/Kokoro-82M) · kokoro-onnx: MIT (licence file in the package) |
 | Whisper model + whisper.cpp | fetched by `hyperframes transcribe` on first use | MIT per upstream (openai/whisper, ggml-org/whisper.cpp) |
 | Headless Chrome for rendering | fetched by HyperFrames on first render | Chromium licences |
+| Agent Reach (research add-on, optional) | `bash setup.sh --research` installs the pinned release into `.tools/` with uv | MIT — github.com/Panniantong/Agent-Reach |
+| Jina Reader, Google/YouTube autocomplete, Wikipedia API | called by `pipeline/research.mjs` over the internet (public pages only) | their terms of service |
 
 Optional paid services (ElevenLabs, OpenAI) are used only when you choose them and put your own key in `.env.local`; their terms apply to what you generate.

@@ -35,6 +35,7 @@ export const DEFAULTS = {
     cjkFontFamily: 'Pretendard',
   },
   audio: { voiceLufs: -16, bgmLufs: -31, sfxVolume: 0.6 },
+  research: { addon: false, agentReach: '1.6.1' },
   hyperframes: '0.9.68',
   gsap: '3.15.1',
 };

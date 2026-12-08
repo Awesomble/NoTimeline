@@ -10,6 +10,7 @@
 //   --captions2  an optional smaller second caption line in another language (also from "sub"), or none
 //   --voice none no narration: music, effects and on-screen text only
 //   node pipeline/setup.mjs --install          install for the current studio.json without changing it
+//   node pipeline/setup.mjs --research         also install the research add-on (Agent Reach) into .tools/ — web, Reddit, YouTube search
 //
 // Defaults: English · Kokoro (free, on this computer) · no image generator (code-drawn graphics + free CC0/public-domain photos)
 //           · no generated clips (stills get camera moves) · 1080×1920 @ 60 fps.
@@ -23,7 +24,7 @@ import { KOKORO_LANGS } from './providers/voice.mjs';
 const args = process.argv.slice(2);
 const val = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
 const file = path.join(ROOT, 'studio.json');
-const known = new Set(['--defaults', '--install', '--language', '--captions', '--captions2', '--voice', '--narrator', '--voice2', '--images', '--clips', '--fps']);
+const known = new Set(['--defaults', '--install', '--research', '--language', '--captions', '--captions2', '--voice', '--narrator', '--voice2', '--images', '--clips', '--fps']);
 for (const a of args) if (a.startsWith('--') && !known.has(a)) die(`unknown option ${a}`);
 
 // 1. studio.json
@@ -77,21 +78,38 @@ if (!existsSync(gsap) || !readFileSync(gsap, 'utf8').includes(`GSAP ${cfg.gsap}`
 console.log(`· HyperFrames ${cfg.hyperframes} …`);
 hf(['--version'], { capture: true });
 
+// uv (Astral's official installer) into .tools/bin when it is missing — no admin rights, no profile edits; it brings its own Python
+async function ensureUv() {
+  if (has('uv')) return;
+  console.log('  · installing uv into .tools/ (it brings its own Python) …');
+  mkdirSync(TOOLS_BIN, { recursive: true });
+  if (!process.env.PATH.split(path.delimiter).includes(TOOLS_BIN)) process.env.PATH = `${TOOLS_BIN}${path.delimiter}${process.env.PATH}`;
+  const sh = await (await fetch('https://astral.sh/uv/install.sh')).text();
+  run('sh', ['-s'], { input: sh, env: { UV_INSTALL_DIR: TOOLS_BIN, UV_NO_MODIFY_PATH: '1', INSTALLER_NO_MODIFY_PATH: '1' } });
+  if (!has('uv')) die('uv did not install — install Python 3.10+ or uv (https://docs.astral.sh/uv/) and run setup again');
+}
+
+// research add-on: Agent Reach (MIT, github.com/Panniantong/Agent-Reach) — web, Reddit and YouTube search for pipeline/research.mjs
+if (args.includes('--research') || (cfg.research?.addon && !existsSync(path.join(TOOLS_BIN, 'agent-reach')))) {
+  {
+    const v = cfg.research?.agentReach || '1.6.1';
+    console.log(`· installing the research add-on (Agent Reach ${v}) into .tools/ …`);
+    await ensureUv();
+    run('uv', ['tool', 'install', '--quiet', '--force', '--python', '3.12', `https://github.com/Panniantong/Agent-Reach/releases/download/v${v}/agent_reach-${v}-py3-none-any.whl`],
+      { env: { UV_TOOL_DIR: path.join(ROOT, '.tools', 'uv-tools'), UV_TOOL_BIN_DIR: TOOLS_BIN, UV_PYTHON_INSTALL_DIR: path.join(ROOT, '.tools', 'python') } });
+    if (!existsSync(path.join(TOOLS_BIN, 'agent-reach'))) die('Agent Reach did not install — see the output above');
+    const s = readJSON(file, {}); s.research = { ...(s.research || {}), addon: true, agentReach: v }; writeJSON(file, s);
+    console.log('  ✓ research add-on ready — node pipeline/research.mjs doctor');
+  }
+}
+
 // Kokoro needs Python 3.10+ with kokoro-onnx and soundfile, in a private .venv
 if (cfg.voice.provider === 'kokoro') {
   const ok = () => existsSync(VENV_PY) && run(VENV_PY, ['-c', 'import kokoro_onnx, soundfile'], { capture: true, allowFail: true }).status === 0;
   if (!ok()) {
     console.log('· installing the Kokoro voice into .venv (a few minutes) …');
     const py310 = ['python3.13', 'python3.12', 'python3.11', 'python3.10', 'python3'].some((c) => has(c) && run(c, ['-c', 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'], { capture: true, allowFail: true }).status === 0);
-    if (!has('uv') && !py310) {
-      // no Python 3.10+ and no uv: install uv (Astral's official installer) into .tools/bin — no admin rights, no profile edits
-      console.log('  · no Python 3.10+ — installing uv into .tools/ (it brings its own Python) …');
-      mkdirSync(TOOLS_BIN, { recursive: true });
-      if (!process.env.PATH.split(path.delimiter).includes(TOOLS_BIN)) process.env.PATH = `${TOOLS_BIN}${path.delimiter}${process.env.PATH}`;
-      const sh = await (await fetch('https://astral.sh/uv/install.sh')).text();
-      run('sh', ['-s'], { input: sh, env: { UV_INSTALL_DIR: TOOLS_BIN, UV_NO_MODIFY_PATH: '1', INSTALLER_NO_MODIFY_PATH: '1' } });
-      if (!has('uv')) die('uv did not install — install Python 3.10+ or uv (https://docs.astral.sh/uv/) and run setup again');
-    }
+    if (!py310) await ensureUv();
     if (has('uv')) {
       run('uv', ['venv', path.join(ROOT, '.venv'), '--python', '3.12', '--quiet']);
       run('uv', ['pip', 'install', '--quiet', '--python', VENV_PY, 'kokoro-onnx', 'soundfile']);

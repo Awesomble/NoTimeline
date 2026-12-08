@@ -24,7 +24,7 @@ Use your tool's question feature if it has one (Claude Code: AskUserQuestion —
 3. **Narration language** — default **same as the captions**. Options: English · Korean · another language. Ignored when there is no narration.
 4. **Extra picture sources** (multi-select; none selected = default **code-drawn graphics + free CC0/public-domain photos, stills get camera motion**): Codex CLI image generation with a ChatGPT plan · OpenAI Images API (paid, key) · Gemini API image models (key from Google AI Studio) · my own video clips (MP4s they will drop in).
 
-Also note, without asking: output is vertical 1080×1920 at 60 fps; `--fps 30` halves render time if they say speed matters more.
+Also note, without asking: output is vertical 1080×1920 at 60 fps; `--fps 30` halves render time if they say speed matters more. Research works out of the box (page reading, autocomplete, Wikipedia, your own web search); the research add-on for web/Reddit/YouTube search is installed later by the research skill when a task needs it (`bash setup.sh --research`) — or now, if the user asks.
 
 ## 3. Apply
 

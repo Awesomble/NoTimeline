@@ -8,9 +8,10 @@ This repository turns a topic into a finished short vertical video (MP4 + captio
 |---|---|
 | "set this up", "install", "get started", first message in a fresh clone, `node` not installed, or `node pipeline/doctor.mjs` fails | follow `.claude/skills/setup/SKILL.md` (it starts with `bash setup.sh --doctor`) |
 | "make a video about …", a link or notes to turn into a video, "continue project 3", "fix the video" | follow `.claude/skills/video/SKILL.md` (then only the stage file you are in) |
+| "research …", "find sources", "topic ideas", "give me N video ideas", "read this link" | follow `.claude/skills/research/SKILL.md` |
 | anything about writing frame HTML | `docs/frames.md` |
 
-The skill files live in `.claude/skills/`; `.agents/skills/` (Codex) and `.gemini/skills/` (Gemini) link to the same files.
+The skill files (setup · video · research) live in `.claude/skills/`; `.agents/skills/` (Codex) and `.gemini/skills/` (Gemini) link to the same files.
 
 ## Which AI tool
 
@@ -18,9 +19,9 @@ Everything here is plain files and Node scripts, so any coding agent with a shel
 
 | Tool (model) | Reads | Start with | Notes |
 |---|---|---|---|
-| Claude Code (Claude) | `CLAUDE.md` → this file; skills in `.claude/skills/` | `/setup`, `/video` or plain words | |
-| Codex CLI (GPT) | this file; skills in `.agents/skills/` | `$setup`, `$video` or plain words | start it with `codex --sandbox danger-full-access`: rendering launches a local Chrome that Codex's default macOS sandbox kills (tested) — see "Sandboxes" |
-| Gemini CLI (Gemini) | `GEMINI.md` + this file (`.gemini/settings.json`); skills in `.gemini/skills/`; commands `/setup`, `/video` | `/setup`, `/video` or plain words | trust the folder (`/trust`) so skills and settings load |
+| Claude Code (Claude) | `CLAUDE.md` → this file; skills in `.claude/skills/` | `/setup`, `/video`, `/research` or plain words | |
+| Codex CLI (GPT) | this file; skills in `.agents/skills/` | `$setup`, `$video`, `$research` or plain words | start it with `codex --sandbox danger-full-access`: rendering launches a local Chrome that Codex's default macOS sandbox kills (tested) — see "Sandboxes" |
+| Gemini CLI (Gemini) | `GEMINI.md` + this file (`.gemini/settings.json`); skills in `.gemini/skills/`; commands `/setup`, `/video`, `/research` | `/setup`, `/video`, `/research` or plain words | trust the folder (`/trust`) so skills and settings load |
 | Cursor, Copilot, Windsurf, others | this file | plain words | open the guide files by path (table above) |
 
 **Looking at images.** Review sheets are JPEGs in `projects/<p>/output/review/`. Open them with your image-capable file tool (Claude: Read · Codex: view_image · Gemini: read_file). If your tool cannot show you images, say so in the report and ask the user to look — never claim you checked a sheet you could not see.

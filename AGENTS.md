@@ -6,7 +6,7 @@ This repository turns a topic into a finished short vertical video (MP4 + captio
 
 | The user says | Do |
 |---|---|
-| "set this up", "install", "get started", first message in a fresh clone, or `node pipeline/doctor.mjs` fails | follow `.claude/skills/setup/SKILL.md` |
+| "set this up", "install", "get started", first message in a fresh clone, `node` not installed, or `node pipeline/doctor.mjs` fails | follow `.claude/skills/setup/SKILL.md` (it starts with `bash setup.sh --doctor`) |
 | "make a video about …", a link or notes to turn into a video, "continue project 3", "fix the video" | follow `.claude/skills/video/SKILL.md` (then only the stage file you are in) |
 | anything about writing frame HTML | `docs/frames.md` |
 
@@ -32,6 +32,7 @@ Everything here is plain files and Node scripts, so any coding agent with a shel
 ## Always
 
 - Run commands from the repository root: `node pipeline/<script>.mjs <project>`. A project is named by its number (`3`) or folder name.
+- First step on a new computer is `bash setup.sh` (it installs Node.js and ffmpeg into `.tools/` when missing — no admin rights). If `node` is "not found" but `.tools/bin/node` exists, begin each command with `export PATH="$PWD/.tools/bin:$PATH";`.
 - Use the pipeline's pinned HyperFrames version (the scripts call `npx -y hyperframes@<studio.json version>` from the root). Don't install or upgrade tools in the middle of a video.
 - Keep each project's state, facts, decisions and asset sources in that project's `README.md`. Don't create other notes, backups or report files in the repo; scratch work goes in the system temp folder.
 - Verify before you claim: a check you didn't run, a render you didn't make, a sound you couldn't hear — say so.

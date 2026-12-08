@@ -1,10 +1,13 @@
 # Troubleshooting
 
-Start with `node pipeline/doctor.mjs` (add `--full` to include HyperFrames' own render checks).
+Start with `bash setup.sh --doctor` (works without Node) or `node pipeline/doctor.mjs --full` (adds HyperFrames' own render checks).
 
 | Symptom | Cause and fix |
 |---|---|
-| `Kokoro needs Python 3.10 or newer` | install Python 3.10+ or uv (`brew install uv`), then `node pipeline/setup.mjs --install` |
+| `node: command not found` right after setup | setup installed Node into `.tools/`; open a new terminal, or run `export PATH="$PWD/.tools/bin:$PATH"` |
+| `setup.sh`: curl / unzip / xz missing (Linux) | `sudo apt install curl unzip xz-utils`, then `bash setup.sh` again |
+| Remove the tools setup installed | delete the `.tools/` folder and the line marked `# NoTimeline tools` in `~/.zshrc`, `~/.bashrc`, `~/.profile` |
+| `Kokoro needs Python 3.10 or newer` | `bash setup.sh --voice kokoro` installs uv (with its own Python) into `.tools/` when neither exists |
 | `kokoro-onnx did not install` | Linux may need build tools: `sudo apt install python3-venv python3-dev build-essential`; retry `setup.mjs --install` |
 | Kokoro speaks non-English text badly | non-English Kokoro voices need `espeak-ng` installed system-wide (`brew install espeak-ng` / `sudo apt install espeak-ng`) |
 | `transcription failed — spreading words by length` | the first `hyperframes transcribe` builds whisper.cpp (needs Homebrew on macOS, or git + cmake on Linux). Captions still work from estimated times; fix the build or set `captions.words` to `"estimate"` in `studio.json` |

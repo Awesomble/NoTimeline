@@ -10,6 +10,9 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const PROJECTS = path.join(ROOT, 'projects');
 export const RESOURCES = path.join(ROOT, 'resources');
 export const VENV_PY = path.join(ROOT, '.venv', 'bin', 'python');
+export const TOOLS_BIN = path.join(ROOT, '.tools', 'bin');
+// tools that setup.sh installed into .tools/ (Node, ffmpeg, uv) come first for every command these scripts run
+if (existsSync(TOOLS_BIN) && !(process.env.PATH || '').split(path.delimiter).includes(TOOLS_BIN)) process.env.PATH = `${TOOLS_BIN}${path.delimiter}${process.env.PATH || ''}`;
 
 export const DEFAULTS = {
   language: 'en',

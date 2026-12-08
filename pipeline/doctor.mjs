@@ -14,8 +14,8 @@ const rows = [];
 const ok = (m) => rows.push(['✓', m]), bad = (m, fix) => rows.push(['✗', `${m}${fix ? `\n    → ${fix}` : ''}`]), info = (m) => rows.push(['·', m]);
 
 const major = +process.versions.node.split('.')[0];
-major >= 22 ? ok(`Node ${process.versions.node}`) : bad(`Node ${process.versions.node} — 22 or newer is needed`, 'https://nodejs.org');
-has('ffmpeg') && has('ffprobe') ? ok('ffmpeg + ffprobe') : bad('ffmpeg is missing', 'macOS: brew install ffmpeg · Ubuntu/Debian: sudo apt install ffmpeg');
+major >= 22 ? ok(`Node ${process.versions.node}`) : bad(`Node ${process.versions.node} — 22 or newer is needed`, 'bash setup.sh (installs Node 24 into .tools/, no admin rights)');
+has('ffmpeg') && has('ffprobe') ? ok('ffmpeg + ffprobe') : bad('ffmpeg is missing', 'bash setup.sh (installs ffmpeg into .tools/, no admin rights)');
 existsSync(path.join(ROOT, 'studio.json')) ? ok('studio.json') : info('no studio.json yet — the defaults are in use (run setup to choose)');
 const gsap = path.join(ROOT, 'vendor', 'gsap.min.js');
 existsSync(gsap) && readFileSync(gsap, 'utf8').includes(`GSAP ${cfg.gsap}`) ? ok(`GSAP ${cfg.gsap} (vendor/)`) : bad('GSAP not downloaded', 'node pipeline/setup.mjs --install');

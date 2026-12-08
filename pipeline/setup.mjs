@@ -17,7 +17,7 @@
 // Never prints or stores API keys — those go in .env.local by hand (see .env.example).
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, VENV_PY, DEFAULTS, config, readJSON, writeJSON, run, has, hf, die, merge } from './lib/core.mjs';
+import { ROOT, VENV_PY, TOOLS_BIN, DEFAULTS, config, readJSON, writeJSON, run, has, hf, die, merge } from './lib/core.mjs';
 import { KOKORO_LANGS } from './providers/voice.mjs';
 
 const args = process.argv.slice(2);
@@ -61,7 +61,7 @@ if (!args.includes('--install')) {
 const cfg = config();
 
 // 2. tools
-if (!has('ffmpeg') || !has('ffprobe')) die('ffmpeg is required — macOS: brew install ffmpeg · Ubuntu/Debian: sudo apt install ffmpeg — then run setup again');
+if (!has('ffmpeg') || !has('ffprobe')) die('ffmpeg is missing — run: bash setup.sh (it installs ffmpeg into .tools/ without admin rights)');
 
 // GSAP — downloaded into vendor/ (not shipped in this repo; GSAP has its own licence: https://gsap.com/standard-license)
 const gsap = path.join(ROOT, 'vendor', 'gsap.min.js');
@@ -82,12 +82,22 @@ if (cfg.voice.provider === 'kokoro') {
   const ok = () => existsSync(VENV_PY) && run(VENV_PY, ['-c', 'import kokoro_onnx, soundfile'], { capture: true, allowFail: true }).status === 0;
   if (!ok()) {
     console.log('· installing the Kokoro voice into .venv (a few minutes) …');
+    const py310 = ['python3.13', 'python3.12', 'python3.11', 'python3.10', 'python3'].some((c) => has(c) && run(c, ['-c', 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'], { capture: true, allowFail: true }).status === 0);
+    if (!has('uv') && !py310) {
+      // no Python 3.10+ and no uv: install uv (Astral's official installer) into .tools/bin — no admin rights, no profile edits
+      console.log('  · no Python 3.10+ — installing uv into .tools/ (it brings its own Python) …');
+      mkdirSync(TOOLS_BIN, { recursive: true });
+      if (!process.env.PATH.split(path.delimiter).includes(TOOLS_BIN)) process.env.PATH = `${TOOLS_BIN}${path.delimiter}${process.env.PATH}`;
+      const sh = await (await fetch('https://astral.sh/uv/install.sh')).text();
+      run('sh', ['-s'], { input: sh, env: { UV_INSTALL_DIR: TOOLS_BIN, UV_NO_MODIFY_PATH: '1', INSTALLER_NO_MODIFY_PATH: '1' } });
+      if (!has('uv')) die('uv did not install — install Python 3.10+ or uv (https://docs.astral.sh/uv/) and run setup again');
+    }
     if (has('uv')) {
       run('uv', ['venv', path.join(ROOT, '.venv'), '--python', '3.12', '--quiet']);
       run('uv', ['pip', 'install', '--quiet', '--python', VENV_PY, 'kokoro-onnx', 'soundfile']);
     } else {
       const py = ['python3.13', 'python3.12', 'python3.11', 'python3.10', 'python3'].find((c) => has(c) && run(c, ['-c', 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'], { capture: true, allowFail: true }).status === 0);
-      if (!py) die('Kokoro needs Python 3.10 or newer (or uv: https://docs.astral.sh/uv/). Install one and run setup again — or choose --voice say (macOS) / elevenlabs');
+      if (!py) die('Kokoro needs Python 3.10 or newer — run bash setup.sh again, or choose --voice none / say (macOS) / elevenlabs');
       run(py, ['-m', 'venv', path.join(ROOT, '.venv')]);
       run(path.join(ROOT, '.venv', 'bin', 'pip'), ['install', '--quiet', 'kokoro-onnx', 'soundfile']);
     }

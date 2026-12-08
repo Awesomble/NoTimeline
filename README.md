@@ -12,21 +12,19 @@ What you get per video: `output/<slug>-v1.mp4` (1080×1920, 60 fps, voice + musi
 
 ## Quick start
 
-1. Install **Node 22+** and **ffmpeg** — that's all the default needs. (Only if you choose the free Kokoro voice later: **Python 3.10+** or [uv](https://docs.astral.sh/uv/).)
-   macOS: `brew install node ffmpeg` · Ubuntu/Debian: `sudo apt install ffmpeg` + Node 22 from nodejs.org · Windows: use WSL (Ubuntu).
-2. Clone this repository and open the folder in your AI agent (see the table below).
-3. Say **"set this up"** (or `/setup`, `$setup` in Codex). The agent asks four questions — caption language, narration (engine or none), narration language, extra picture sources — and uses the free defaults for anything you skip. It installs what's needed and renders the example video to prove it works.
-4. Say **"make a video about \<your topic\>"**.
+1. Clone this repository (or download the ZIP) and open the folder in your AI agent (see the table below). Nothing else to install first: if Node.js or ffmpeg is missing, setup downloads them into `.tools/` inside the folder — no admin password. Windows: use WSL (Ubuntu).
+2. Say **"set this up"** (or `/setup`, `$setup` in Codex). The agent asks four questions — caption language, narration (engine or none), narration language, extra picture sources — and uses the free defaults for anything you skip. It installs what's needed and renders the example video to prove it works.
+3. Say **"make a video about \<your topic\>"**.
 
 Without an agent:
 
 ```bash
-node pipeline/setup.mjs --defaults
+bash setup.sh                                          # installs Node/ffmpeg into .tools/ if missing, then the defaults
 node pipeline/new.mjs hello --from examples/hello      # prints its number, e.g. 001
 node pipeline/build.mjs 001 --render
 ```
 
-With the defaults the first run only downloads the HyperFrames renderer and a headless Chrome (~200 MB); the example renders in under a minute. Choosing a voice adds its model (Kokoro ~340 MB) and a Whisper model for word timing (~490 MB).
+(If setup installed Node into `.tools/`, open a new terminal first, or run `export PATH="$PWD/.tools/bin:$PATH"`.) With the defaults the first run downloads Node.js and ffmpeg only if missing (~150 MB), the HyperFrames renderer and a headless Chrome (~200 MB); the example renders in under a minute. Choosing a voice adds its model (Kokoro ~340 MB) and a Whisper model for word timing (~490 MB).
 
 ## Use it with your AI
 
@@ -65,6 +63,7 @@ The agent writes one HTML file per cut ([docs/frames.md](docs/frames.md)); the s
 
 | Command | Does |
 |---|---|
+| `bash setup.sh` | first step: installs Node.js 24 and ffmpeg into `.tools/` when missing (checksums verified, no admin rights), then runs `setup.mjs` |
 | `setup.mjs` · `doctor.mjs` | choose providers and install · check this computer |
 | `build.mjs <p> [--render]` | voice → timing → audio → captions → assemble → check (→ render → review) in one command |
 | `new.mjs <slug> [--from examples/<x>]` | a project folder: `cuts.json`, `README.md`, HyperFrames skeleton with your brand |

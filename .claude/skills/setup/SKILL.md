@@ -10,10 +10,10 @@ Goal: the user ends this conversation with a working pipeline and a rendered exa
 ## 1. Look first
 
 ```bash
-node pipeline/doctor.mjs
+bash setup.sh --doctor
 ```
 
-If everything is ✓ and `studio.json` already holds the user's choices, skip to step 4.
+This works even when Node.js is not installed. If everything is ✓ and `studio.json` already holds the user's choices, skip to step 4. Missing Node.js or ffmpeg is not a reason to stop — step 3 installs them.
 
 ## 2. Ask (one message, with the defaults stated)
 
@@ -42,25 +42,25 @@ Turn the answers into flags:
 | Codex / OpenAI / Gemini images · own clips | `--images codex` / `--images openai` / `--images gemini` · `--clips files` |
 
 ```bash
-node pipeline/setup.mjs --defaults                                                  # English, no narration — nothing to install
-node pipeline/setup.mjs --voice kokoro                                              # English with the free Kokoro voice
-node pipeline/setup.mjs --language ko --voice say                                   # Korean narration (Yuna) + Korean captions, free on a Mac
-node pipeline/setup.mjs --language en --captions ko                                 # English narration, Korean subtitles
-node pipeline/setup.mjs --language en --captions same --captions2 ko                # English word-by-word captions + a Korean second line
-node pipeline/setup.mjs --language ko --voice none                                  # no narration, Korean on-screen text
-node pipeline/setup.mjs --voice elevenlabs --narrator <voice_id> --language ko      # paid voice, Korean
-node pipeline/setup.mjs --images codex --clips files                                # extra picture sources
+bash setup.sh --defaults                                                  # English, no narration
+bash setup.sh --voice kokoro                                              # English with the free Kokoro voice
+bash setup.sh --language ko --voice say                                   # Korean narration (Yuna) + Korean captions, free on a Mac
+bash setup.sh --language en --captions ko                                 # English narration, Korean subtitles
+bash setup.sh --language en --captions same --captions2 ko                # English word-by-word captions + a Korean second line
+bash setup.sh --language ko --voice none                                  # no narration, Korean on-screen text
+bash setup.sh --voice elevenlabs --narrator <voice_id> --language ko      # paid voice, Korean
+bash setup.sh --images codex --clips files                                # extra picture sources
 ```
 
-`setup.mjs` writes `studio.json`, downloads GSAP into `vendor/`, warms the pinned HyperFrames CLI, and for Kokoro builds `.venv` (needs Python 3.10+ or `uv`; a few minutes) and tests the voice. It ends by running `doctor.mjs`.
+`setup.sh` first makes sure Node.js 22+ and ffmpeg exist — if not, it downloads Node.js 24 (nodejs.org) and static ffmpeg/ffprobe (Homebrew on a Mac that has it, else ffmpeg.martin-riedl.de) into `.tools/`, verifies their checksums, and adds `.tools/bin` to PATH in the shell profile — then runs `node pipeline/setup.mjs` with the same options. No admin password is needed. **After it installed Node into `.tools/`, start every later command in this session with `export PATH="$PWD/.tools/bin:$PATH";`** (the agent's shell was started before the profile changed).
+
+`setup.mjs` writes `studio.json`, downloads GSAP into `vendor/`, warms the pinned HyperFrames CLI, and for Kokoro builds `.venv` (uses Python 3.10+ or uv; if neither exists it installs uv into `.tools/`, which brings its own Python; a few minutes) and tests the voice. It ends by running `doctor.mjs`.
 
 **Sandboxed agents** (Codex by default): if `setup.mjs` fails with `ENOTFOUND`, `ENOTCACHED`, `EPERM`, `Operation not permitted` or a network error, stop and tell the user to restart the agent with network access and permission to write outside the folder (Codex: `codex --sandbox danger-full-access`), then run setup again. Don't try to work around the sandbox.
 
 **Keys** (ElevenLabs, OpenAI, Gemini): tell the user to run `cp .env.example .env.local` and paste the key into `.env.local` themselves; then run `node pipeline/doctor.mjs` again. Do not read the key back, print `.env.local`, or ask them to paste it into the conversation. **Codex**: they run `npm install -g @openai/codex` and `codex login` themselves (it opens a browser).
 
-Missing tools — say exactly what to install and stop until it's there:
-- Node 22+ (https://nodejs.org) · ffmpeg (`brew install ffmpeg` / `sudo apt install ffmpeg`) · Python 3.10+ or uv for Kokoro (`brew install uv` / https://docs.astral.sh/uv/).
-- Windows: use WSL (Ubuntu) — the scripts expect a Unix shell and `.venv/bin/python`.
+If `setup.sh` itself fails (no `curl`, no `unzip`/`xz` on Linux, no internet), say exactly which command failed and what to install (Ubuntu: `sudo apt install curl unzip xz-utils`) — that one needs the user. Windows: use WSL (Ubuntu) — the scripts expect a Unix shell.
 
 ## 4. Prove it — render the example
 

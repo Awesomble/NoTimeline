@@ -6,8 +6,7 @@ Claude Code, Codex CLI(GPT), Gemini CLI 중 어떤 AI 에이전트에게든 「�
 
 ## 시작하기
 
-1. **Node 22 이상**과 **ffmpeg**만 설치하면 기본값으로 바로 만들 수 있습니다. (나중에 무료 음성 Kokoro를 고를 때만 **Python 3.10 이상** 또는 uv)
-   macOS: `brew install node ffmpeg`
+1. 미리 설치할 것은 없습니다. Node.js나 ffmpeg가 없으면 세팅이 폴더 안 `.tools/`에 받아서 씁니다(관리자 비밀번호 불필요, 체크섬 검증). Windows는 WSL(Ubuntu)에서 씁니다.
 2. 이 저장소를 내려받아 폴더에서 AI 에이전트를 실행합니다.
    - **Claude Code**: `claude` → `/setup`, `/video`
    - **Codex CLI(GPT)**: `codex --sandbox danger-full-access` (렌더용 Chrome이 Codex 기본 샌드박스에서 강제 종료됨 — 실측) → `$setup`, `$video`

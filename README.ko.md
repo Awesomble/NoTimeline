@@ -4,7 +4,23 @@
 
 Claude Code, Codex CLI(GPT), Gemini CLI 중 어떤 AI 에이전트에게든 「○○에 대한 영상 만들어줘」라고 말하면, 에이전트가 사실을 조사하고, 대본을 쓰고, 목소리를 입히고, 장면마다 HTML + GSAP 모션 그래픽을 짜고, 자막·배경음악·효과음을 넣어 1080×1920 MP4로 렌더하고, 업로드 문안까지 씁니다.
 
-## 시작하기
+## 설치 — AI 에이전트에 이걸 붙여 넣으세요
+
+아무 폴더에서 Claude Code(`claude`), Codex(`codex --sandbox danger-full-access`), Gemini CLI(`gemini`) 중 하나를 켜고 붙여 넣습니다.
+
+```text
+NoTimeline을 설치해 줘: https://github.com/Awesomble/NoTimeline
+1. git clone https://github.com/Awesomble/NoTimeline.git 으로 받아.
+   git이 없으면: curl -fsSL https://github.com/Awesomble/NoTimeline/archive/refs/heads/main.tar.gz | tar -xz && mv NoTimeline-main NoTimeline
+2. NoTimeline 폴더로 들어가서 AGENTS.md를 읽고, .claude/skills/setup/SKILL.md를 단계대로 따라 해.
+3. 세팅 질문은 한 번에 물어보고, 내가 답하지 않은 건 기본값으로 해.
+4. 없는 건 네가 직접 설치해(bash setup.sh가 Node.js와 ffmpeg를 관리자 권한 없이 설치한다). API 키를 대화창에 붙여 넣으라고 하지 마.
+5. 마지막에 예제 영상을 렌더하고, MP4 위치와 첫 영상 만드는 방법을 알려 줘.
+```
+
+설치가 끝나면 **`NoTimeline` 폴더 안에서** AI를 다시 켜고(스킬을 불러오도록) 「○○에 대한 영상 만들어줘」라고 말하면 됩니다. Windows는 WSL(Ubuntu) 안에서 합니다.
+
+## 시작하기 (단계별)
 
 1. 미리 설치할 것은 없습니다. Node.js나 ffmpeg가 없으면 세팅이 폴더 안 `.tools/`에 받아서 씁니다(관리자 비밀번호 불필요, 체크섬 검증). Windows는 WSL(Ubuntu)에서 씁니다.
 2. 이 저장소를 내려받아 폴더에서 AI 에이전트를 실행합니다.

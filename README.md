@@ -10,7 +10,23 @@ You tell your AI coding agent — **Claude Code, Codex CLI (GPT) or Gemini CLI**
 
 What you get per video: `output/<slug>-v1.mp4` (1080×1920, 60 fps, music + effects + captions, voice if you chose one), `.srt`, `cover.jpg`, `publish.md` (titles, captions, hashtags for YouTube Shorts, TikTok, Instagram, Threads/Facebook, X). On request: a card post (carousel images), replies to comments.
 
-## Quick start
+## Install — paste this into your AI agent
+
+Start Claude Code (`claude`), Codex (`codex --sandbox danger-full-access`) or Gemini CLI (`gemini`) in any folder and paste:
+
+```text
+Install NoTimeline for me: https://github.com/Awesomble/NoTimeline
+1. Get it with: git clone https://github.com/Awesomble/NoTimeline.git
+   If git isn't available: curl -fsSL https://github.com/Awesomble/NoTimeline/archive/refs/heads/main.tar.gz | tar -xz && mv NoTimeline-main NoTimeline
+2. Go into the NoTimeline folder, read AGENTS.md, then follow .claude/skills/setup/SKILL.md step by step.
+3. Ask me the setup questions in one message; use the defaults for anything I don't answer.
+4. Install whatever is missing yourself (bash setup.sh installs Node.js and ffmpeg without admin rights). Never ask me to paste API keys into the chat.
+5. Finish by rendering the example video, then tell me where the MP4 is and how to start my first video.
+```
+
+Then open your agent **inside the `NoTimeline` folder** (so it loads the skills) and say *"make a video about …"*. Windows: do all of this inside WSL (Ubuntu).
+
+## Quick start (step by step)
 
 1. Clone this repository (or download the ZIP) and open the folder in your AI agent (see the table below). Nothing else to install first: if Node.js or ffmpeg is missing, setup downloads them into `.tools/` inside the folder — no admin password. Windows: use WSL (Ubuntu).
 2. Say **"set this up"** (or `/setup`, `$setup` in Codex). The agent asks four questions — caption language, narration (engine or none), narration language, extra picture sources — and uses the free defaults for anything you skip. It installs what's needed and renders the example video to prove it works.

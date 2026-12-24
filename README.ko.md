@@ -2,11 +2,11 @@
 
 **대본을 넣으면 MP4가 나온다 — 편집 앱 없이 AI 에이전트가 만드는 세로 숏폼 영상.**
 
-Claude Code, Codex CLI(GPT), Gemini CLI 중 어떤 AI 에이전트에게든 「○○에 대한 영상 만들어줘」라고 말하면, 에이전트가 사실을 조사하고, 대본을 쓰고, 목소리를 입히고, 장면마다 HTML + GSAP 모션 그래픽을 짜고, 자막·배경음악·효과음을 넣어 1080×1920 MP4로 렌더하고, 업로드 문안까지 씁니다.
+Claude Code, Codex CLI(GPT), Antigravity CLI(Gemini) 중 어떤 AI 에이전트에게든 「○○에 대한 영상 만들어줘」라고 말하면, 에이전트가 사실을 조사하고, 대본을 쓰고, 목소리를 입히고, 장면마다 HTML + GSAP 모션 그래픽을 짜고, 자막·배경음악·효과음을 넣어 1080×1920 MP4로 렌더하고, 업로드 문안까지 씁니다.
 
 ## 설치 — AI 에이전트에 이걸 붙여 넣으세요
 
-아무 폴더에서 Claude Code(`claude`), Codex(`codex --sandbox danger-full-access`), Gemini CLI(`gemini`) 중 하나를 켜고 붙여 넣습니다.
+아무 폴더에서 Claude Code(`claude`), Codex(`codex --sandbox danger-full-access`), Antigravity CLI(Gemini, `agy`) 중 하나를 켜고 붙여 넣습니다.
 
 ```text
 NoTimeline을 설치해 줘: https://github.com/Awesomble/NoTimeline
@@ -26,7 +26,7 @@ NoTimeline을 설치해 줘: https://github.com/Awesomble/NoTimeline
 2. 이 저장소를 내려받아 폴더에서 AI 에이전트를 실행합니다.
    - **Claude Code**: `claude` → `/setup`, `/video`
    - **Codex CLI(GPT)**: `codex --sandbox danger-full-access` (렌더용 Chrome이 Codex 기본 샌드박스에서 강제 종료됨 — 실측) → `$setup`, `$video`
-   - **Gemini CLI**: `gemini` → 폴더 신뢰(`/trust`) → `/setup`, `/video`
+   - **Antigravity CLI(Gemini)**: `agy` → 폴더를 믿을지 물으면 허용 → `/setup`, `/video`. 예전 Gemini CLI(`gemini`)는 2026-06-18부터 무료·Google AI Pro·Ultra 계정에서 멈췄고, 유료 Gemini API 키나 회사 Gemini Code Assist 라이선스로만 됩니다
 3. **「세팅해줘」**라고 말합니다. 에이전트가 네 가지(자막 언어 · 음성 사용 여부와 엔진 · 음성 언어 · 추가 그림 소스)를 묻고, 답하지 않은 항목은 무료 기본값으로 정한 뒤 설치하고 예제 영상을 렌더해 보여 줍니다.
 4. **「○○에 대한 영상 만들어줘」**라고 말합니다.
 

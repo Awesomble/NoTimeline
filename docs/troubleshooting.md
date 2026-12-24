@@ -23,5 +23,6 @@ Start with `bash setup.sh --doctor` (works without Node) or `node pipeline/docto
 | Same time renders differently twice | a frame uses `Math.random`, `Date.now`, timers or `repeat:-1` — replace with fixed values and finite repeats |
 | Windows | run everything inside WSL (Ubuntu): the scripts use `.venv/bin/python` and Unix tools |
 | Codex: `ENOTFOUND`, `ENOTCACHED`, `EPERM`, `Operation not permitted` during setup or render | Codex's default sandbox blocks network and writes outside the folder (npm/model caches, the render browser). Start it with `codex --sandbox danger-full-access` for setup and rendering, or approve the escalation when it asks |
-| Gemini CLI doesn't see `/setup`, `/video` or the skills | trust the folder (`/trust`) and restart; check `/skills list` |
+| Gemini CLI refuses to answer on a free, Google AI Pro or Ultra account | it stopped serving those accounts on June 18, 2026 — use Antigravity CLI (`agy`) in the same folder; it reads the same `GEMINI.md`, `AGENTS.md` and `.agents/skills/` |
+| Gemini CLI (paid API key or company licence) doesn't see `/setup`, `/video` or the skills | trust the folder (`/trust`) and restart; check `/skills list` |
 | The agent says it checked a sheet but its tool can't show images | it must say so; open `projects/<p>/output/review/*.jpg` yourself |

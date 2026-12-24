@@ -2,7 +2,7 @@
 
 **Script in, MP4 out — short vertical videos made by your AI agent, with no editing app.**
 
-You tell your AI coding agent — **Claude Code, Codex CLI (GPT) or Gemini CLI** — *"make a video about …"*. It researches the facts, writes the script, records the voice, designs every frame as HTML + GSAP motion graphics, adds burned-in captions, music and sound effects, renders a 1080×1920 MP4, and writes the upload copy. Everything runs from this folder; nothing needs a timeline.
+You tell your AI coding agent — **Claude Code, Codex CLI (GPT) or Antigravity CLI (Gemini)** — *"make a video about …"*. It researches the facts, writes the script, records the voice, designs every frame as HTML + GSAP motion graphics, adds burned-in captions, music and sound effects, renders a 1080×1920 MP4, and writes the upload copy. Everything runs from this folder; nothing needs a timeline.
 
 ```
 ① research → ② plan (hook, script, pictures) → ③ voice + timing → ④ frames, sound, captions → ⑤ render + review → ⑥ upload copy
@@ -12,7 +12,7 @@ What you get per video: `output/<slug>-v1.mp4` (1080×1920, 60 fps, music + effe
 
 ## Install — paste this into your AI agent
 
-Start Claude Code (`claude`), Codex (`codex --sandbox danger-full-access`) or Gemini CLI (`gemini`) in any folder and paste:
+Start Claude Code (`claude`), Codex (`codex --sandbox danger-full-access`) or Antigravity CLI (Gemini, `agy`) in any folder and paste:
 
 ```text
 Install NoTimeline for me: https://github.com/Awesomble/NoTimeline
@@ -48,7 +48,7 @@ node pipeline/build.mjs 001 --render
 |---|---|---|
 | **Claude Code** | `claude` | `/setup`, then `/video <topic>` — or just say it |
 | **Codex CLI** (GPT) | `codex --sandbox danger-full-access` — rendering starts a local Chrome, which Codex's default macOS sandbox stops (tested); setup also needs network | `$setup`, then `$video <topic>` — or just say it |
-| **Gemini CLI** | `gemini` — trust the folder when asked (`/trust`) | `/setup`, then `/video <topic>` — or just say it |
+| **Antigravity CLI** (Gemini) | `agy` — trust the folder if it asks | `/setup`, then `/video <topic>` — or just say it. Gemini CLI (`gemini`) stopped serving free, Google AI Pro and Ultra accounts on June 18, 2026; it still works with a paid Gemini API key or a company Gemini Code Assist licence |
 | Cursor, Copilot, Windsurf… | open the folder | "Read AGENTS.md and set this up" |
 
 All of them read the same instructions (`AGENTS.md`, plus `CLAUDE.md` / `GEMINI.md`) and the same seven skills (setup, video, research, review, cards, reply, ss). The scripts don't depend on any model.
@@ -79,7 +79,7 @@ The agent follows two skills in this repo:
 - [`.claude/skills/ss`](.claude/skills/ss/SKILL.md) — numbered still sheets with the script, for review.
 - [`.claude/skills/video`](.claude/skills/video/SKILL.md) — the six steps, with the craft rules that matter most: **the first frame is a poster** (title + hook over a full-screen key visual), **the first line throws the stakes instead of asking a question**, the keyword lands at ~2 s with a visual change, a caption highlight and a sound, and every later key word gets the same treatment.
 
-Codex finds them in `.agents/skills/`, Gemini CLI in `.gemini/skills/` (also as `/setup` and `/video` commands) — all links to the same files — and every agent reads [AGENTS.md](AGENTS.md).
+Codex and Antigravity CLI find them in `.agents/skills/`, Gemini CLI in `.gemini/skills/` (also as `/setup` and `/video` commands) — all links to the same files — and every agent reads [AGENTS.md](AGENTS.md).
 
 The agent writes one HTML file per cut ([docs/frames.md](docs/frames.md)); the scripts in `pipeline/` do the deterministic parts:
 
@@ -135,7 +135,7 @@ You are responsible for the facts, pictures and sounds you add to your videos. T
 
 - macOS and Linux. Windows through WSL.
 - Kokoro has no Korean voice (use macOS `say` or ElevenLabs). Word-by-word captions need a language that separates words with spaces; Japanese and Chinese need a font added and work best as subtitles (`sub`).
-- Tested end to end: Kokoro voice, macOS `say` voice (English and Korean), Korean captions with an English second line, no narration, photo search, rendering; driven by Claude Code and by Codex CLI. Gemini CLI was not run (its files follow Gemini CLI's documentation). The ElevenLabs, Codex image, OpenAI Images and Gemini image paths were written from their official documentation but not run when this was published — run one line or one image first.
+- Tested end to end: Kokoro voice, macOS `say` voice (English and Korean), Korean captions with an English second line, no narration, photo search, rendering; driven by Claude Code and by Codex CLI. Neither Antigravity CLI nor Gemini CLI was run (their files follow Google's documentation). The ElevenLabs, Codex image, OpenAI Images and Gemini image paths were written from their official documentation but not run when this was published — run one line or one image first.
 - The agent judges pictures from still sheets and checks sound by measurement and transcription; a person should still watch and listen before uploading.
 
 Troubleshooting: [docs/troubleshooting.md](docs/troubleshooting.md).

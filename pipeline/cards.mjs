@@ -11,10 +11,11 @@
 //   failed · a remote (http) asset · cards out of range (2–20; square ≤ 10)
 // Warnings: contrast under 3:1 · text near an edge · Instagram's 1/N corner · a one-word last line · text overflowing its box · no <h1>.
 // Hierarchy and "is it worth swiping" are judged by eye on sheet.jpg — see the /cards skill.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync, statSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { createServer } from 'node:http';
 import path from 'node:path';
-import { pathToFileURL, fileURLToPath } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { config, project, loadCuts, hf, ffmpeg, die, rel } from './lib/core.mjs';
 
 const args = process.argv.slice(2);
@@ -53,7 +54,7 @@ h1{position:absolute;left:72px;right:72px;top:160px;margin:0;font-weight:900;fon
 <html lang="${cfg.captions.language || cfg.language}">
 <head><meta charset="utf-8"><link rel="stylesheet" href="cards.css"></head>
 <body><div class="card">
-  ${img ? `<img class="bg" src="../hyperframes/assets/images/${img}" alt="">\n  <div class="shade"></div>` : '<!-- key visual: an image from ../hyperframes/assets/images/, or draw it with HTML/SVG -->'}
+  ${img ? `<img class="bg" src="../hyperframes/assets/images/${encodeURIComponent(img)}" alt="">\n  <div class="shade"></div>` : '<!-- key visual: an image from ../hyperframes/assets/images/, or draw it with HTML/SVG -->'}
   <p class="label">${esc(J.hook?.posterTitle || J.title)}</p>
   <h1>${esc(J.hook?.posterHook || J.title)}</h1>
   <i class="next"></i>
@@ -73,15 +74,35 @@ const br = hf(['browser', 'path'], { capture: true, allowFail: true });
 let chrome = (br.stdout || '').trim().split('\n').pop();
 if (!chrome || !existsSync(chrome)) { hf(['browser', 'ensure'], { capture: true }); chrome = hf(['browser', 'path'], { capture: true }).stdout.trim().split('\n').pop(); }
 if (!chrome || !existsSync(chrome)) die('could not find the render browser — run: npx -y hyperframes@' + cfg.hyperframes + ' browser ensure');
-const browse = (extra, file) => spawnSync(chrome, ['--headless', '--hide-scrollbars', '--disable-gpu', '--allow-file-access-from-files', '--virtual-time-budget=5000', `--window-size=${W},${H}`, ...extra, pathToFileURL(file).href], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 90000, stdio: ['ignore', 'pipe', 'ignore'] });
+// A card is a web page, maybe someone else's. It is opened from a small server on this computer that hands out only this project's cards/ and
+// hyperframes/ folders, in a browser that reaches nothing else: no internet, no other address, no file:// — so not .env.local either.
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.woff2': 'font/woff2', '.otf': 'font/otf', '.ttf': 'font/ttf' };
+const server = createServer((req, res) => {
+  let f = '';
+  try { f = path.join(p.dir, decodeURIComponent(new URL(req.url, 'http://x').pathname)); } catch { /* not an address: 404 below */ }
+  const ours = ['cards', 'hyperframes'].some((d) => f.startsWith(path.join(p.dir, d) + path.sep));
+  if (!ours || !existsSync(f) || !statSync(f).isFile()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream' }); res.end(readFileSync(f));
+});
+await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
+const HOST = `127.0.0.1:${server.address().port}`;
+const CLOSED = ['--proxy-server=http://127.0.0.1:9', `--proxy-bypass-list=<-loopback>;${HOST}`, '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp'];
+/** Open a card and return what the browser prints. */
+const browse = (extra, file) => new Promise((done) => {
+  const url = `http://${HOST}/${path.relative(p.dir, file).split(path.sep).map(encodeURIComponent).join('/')}`;
+  const child = spawn(chrome, ['--headless', '--hide-scrollbars', '--disable-gpu', ...CLOSED, '--virtual-time-budget=5000', `--window-size=${W},${H}`, ...extra, url], { stdio: ['ignore', 'pipe', 'ignore'], timeout: 90000 });
+  let out = '';
+  child.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
+  child.on('error', () => done('')).on('close', () => done(out));
+});
 // a sibling copy of the card (so relative paths still work) with something injected — removed right after use
-const withInjected = (src, head, body, fn) => {
+const withInjected = async (src, head, body, fn) => {
   const tmp = path.join(path.dirname(src), `.nt-${process.pid}-${path.basename(src)}`);
   let html = readFileSync(src, 'utf8');
   if (head) html = html.includes('</head>') ? html.replace('</head>', `${head}</head>`) : head + html;
   if (body) html = html.includes('</body>') ? html.replace('</body>', `${body}</body>`) : html + body;
   writeFileSync(tmp, html);
-  try { return fn(tmp); } finally { rmSync(tmp, { force: true }); }
+  try { return await fn(tmp); } finally { rmSync(tmp, { force: true }); }
 };
 const PROBE = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'lib', 'card-probe.js'), 'utf8');
 const PROBE_TAG = `<script>${PROBE}
@@ -113,13 +134,13 @@ let hardCount = 0;
 for (const [i, f] of files.entries()) {
   const src = path.join(srcDir, f), png = path.join(outDir, `${f.slice(0, 2)}.png`), bare = path.join(outDir, `.${f.slice(0, 2)}-bare.png`);
   const hard = [], soft = [];
-  const dom = withInjected(src, '', PROBE_TAG, (tmp) => browse(['--dump-dom'], tmp).stdout || '');
+  const dom = await withInjected(src, '', PROBE_TAG, (tmp) => browse(['--dump-dom'], tmp));
   const raw0 = dom.match(/<pre id="nt-probe"[^>]*>([\s\S]*?)<\/pre>/)?.[1];
   const m = raw0 ? JSON.parse(raw0.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')) : null;
-  browse([`--screenshot=${png}`], src);
+  await browse([`--screenshot=${png}`], src);
   if (!m) hard.push('the page did not finish loading (a script error or a missing file?)');
   else {
-    withInjected(src, NOTEXT, '', (tmp) => browse([`--screenshot=${bare}`], tmp));
+    await withInjected(src, NOTEXT, '', (tmp) => browse([`--screenshot=${bare}`], tmp));
     const raw = existsSync(bare) ? spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-i', bare, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: W * H * 3 + 1024, stdio: ['ignore', 'pipe', 'ignore'] }).stdout : null;
     rmSync(bare, { force: true });
     for (const fam of m.fonts) hard.push(`font "${fam}" did not load — check the @font-face path and name in cards.css`);
@@ -133,6 +154,13 @@ for (const [i, f] of files.entries()) {
       if (!SQ && b.rects.some((r) => r.x + r.w > W - 180 && r.y < 120)) soft.push(`"${b.text}" sits where Instagram shows the 1/N counter (top right)`);
       if (b.orphan) soft.push(`"${b.text}" ends with "${b.orphan}" alone on its last line — rebalance the line breaks`);
       if (b.overflow) soft.push(`"${b.text}" overflows its own box (${b.overflow.sw}>${b.overflow.cw}px)`);
+    }
+    if (f === files[0] && !SQ) {                                      // the promise decided in the plan is the one on card 1
+      const plain = (t) => t.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
+      const readme = path.join(p.dir, 'README.md'), want = existsSync(readme) ? readFileSync(readme, 'utf8').match(/^Card hook:[ \t]*(\S.*)$/m)?.[1] : '';
+      const h1 = readFileSync(path.join(srcDir, f), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '';
+      if (!want) soft.push('README "## Cards" has no "Card hook:" line — decide card 1\'s promise there first');
+      else if (plain(want) !== plain(h1)) soft.push(`card 1's <h1> is not the README's "Card hook: ${want}"`);
     }
     if (!m.h1) soft.push('no <h1> — the card\'s biggest text (its point) should be the h1');
     if (raw) {
@@ -161,6 +189,7 @@ for (const [i, f] of files.entries()) {
   hardCount += hard.length;
   report.push({ f, hard: [...new Set(hard)], soft: [...new Set(soft)] });
 }
+server.close();
 for (const r of report) {
   console.log(`${r.hard.length ? '✗' : '✓'} ${r.f}`);
   for (const m of r.hard) console.log(`    ✗ ${m}`);

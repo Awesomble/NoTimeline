@@ -23,7 +23,8 @@ const v = 1 + Math.max(0, ...readdirSync(p.out).map((f) => +(f.match(new RegExp(
 const mp4 = path.join(p.out, `${slug}-v${v}${draft ? '-draft' : ''}.mp4`);
 console.log(`\n· rendering ${rel(mp4)} (${cfg.format.width}×${cfg.format.height} @ ${cfg.format.fps} fps${draft ? ', draft' : ''})`);
 const t0 = Date.now();
-hf(['render', p.hf, '--output', mp4, '--fps', String(cfg.format.fps), '--quality', draft ? 'draft' : 'delivery', '--strict']);
+// detached: newer renderers cancel when any parent process ends, which kills renders an agent started in the background
+hf(['render', p.hf, '--output', mp4, '--fps', String(cfg.format.fps), '--quality', draft ? 'draft' : 'delivery', '--strict'], { env: { HYPERFRAMES_RENDER_DETACHED: '1' } });
 const secs = Math.round((Date.now() - t0) / 1000);
 
 // verify the file

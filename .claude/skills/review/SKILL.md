@@ -20,8 +20,10 @@ The user uploads; you never post. Write in the language of the video's captions 
 - **Each platform gets its own text.** Readers and limits differ; don't paste one caption five times.
 - **Hashtags: few and specific** (the topic, the place/object, the audience), not #fyp #viral #trending.
 - **No begging for engagement** ("save this", "share this", "tag a friend", "follow for more") — platforms demote it. Give a reason to save instead (a checklist, the numbers, the steps).
-- **No sources, credits or links needed** for CC0/public-domain/own/generated material — they're in the README.
-- **AI disclosure:** if the video uses generated images or clips, add a line under "## upload settings" telling the user to switch on the platform's AI label (YouTube "Altered or synthetic content", TikTok "AI-generated content", Instagram "AI info").
+- **No sources, credits or links needed** for CC0/public-domain/own material — they're in the README.
+- **A title is read without the picture.** Replace the throw's "this" and "it" with the thing's name.
+- **Questions grow out of the video.** A closing question or first comment points at one moment in it ("Did you catch which light came on first?"), can be answered in a few words, and is different on each platform. "What do you think?" fits any video, so it fits none.
+- **AI disclosure:** code-drawn graphics and real photos need no label. If the video uses AI-made pictures or clips (README "Assets and sources" says `AI-made`), add a line under "## upload settings" telling the user to switch on the platform's AI label (YouTube "Altered or synthetic content", TikTok "AI-generated content", Instagram "AI info").
 
 ## Format — publish.md
 
@@ -53,15 +55,10 @@ Title: <≤ 100 characters — the promise of the throw in plain words, search n
 ## upload settings
 - Cover: output/cover.jpg (frame 0 — the poster)
 - Captions file: output/<slug>-vN.srt (YouTube: Subtitles → upload) · second-line language file if there is one
-- AI label: <on, because … / not needed>
+- AI label: <on, because … (only when the video uses AI-made pictures or clips) / not needed>
 ```
 
-Card posts (from the /cards skill) add:
-
-```markdown
-## carousel
-<caption for the card post: first line = the first card's promise in other words than the reel, 2–3 lines of payoff, 3–5 hashtags>
-```
+A card post has its own file, `publish-carousel.md` — format in the /cards skill, step 8. publish-check reads both.
 
 ## Check
 

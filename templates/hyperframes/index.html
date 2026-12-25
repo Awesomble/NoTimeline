@@ -18,6 +18,8 @@
     .t-body{font-weight:600;line-height:1.25}
     .t-num{font-weight:900;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.03em}
     .t-label{font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+    /* a label in a box: trimmed to the letters' own height, so the same padding gives the same gap above and below (capitals and digits) */
+    .t-box{display:inline-block;line-height:1;text-box:trim-both cap alphabetic;padding:.42em .46em;white-space:nowrap;border-radius:.3em}
     :lang(ko) {word-break:keep-all} /* Korean breaks lines between words, never inside one */
   </style>
 </head>

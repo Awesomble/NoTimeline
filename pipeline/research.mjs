@@ -15,6 +15,8 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import { config, PROJECTS, TOOLS_BIN, die, norm } from './lib/core.mjs';
 
 const args = process.argv.slice(2);
@@ -55,8 +57,29 @@ async function getText(url, headers = {}) {
   return { status: res.status, text: await res.text(), type: res.headers.get('content-type') || '' };
 }
 
+// Public web pages only: no password in the address, and the name must not lead to this computer or a private network.
+const PRIVATE = /^(0|10|127|169\.254|192\.168|172\.(1[6-9]|2\d|3[01])|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.|^(::1?$|f[cd]|fe[89ab]|::ffff:)/i;
+async function isPublic(url) {
+  const u = new URL(url), host = u.hostname.replace(/^\[|\]$/g, '').replace(/\.+$/, '');
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || (isIP(host) && PRIVATE.test(host)) || !/[.:]/.test(host) || /\.(localhost|local|internal|lan|home)$/i.test(host)) return false;
+  const found = await lookup(host, { all: true }).catch(() => []);
+  return !found.some((x) => PRIVATE.test(x.address));
+}
+/** The page itself, following at most five redirects, each one checked the same way. */
+async function direct(url) {
+  for (let hop = 0; hop < 6; hop++) {
+    if (!await isPublic(url)) throw new Error('it leads to an address that is not public');
+    const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'manual', signal: AbortSignal.timeout(45000) });
+    const to = res.status >= 300 && res.status < 400 && res.headers.get('location');
+    if (!to) return { status: res.status, text: await res.text(), type: res.headers.get('content-type') || '' };
+    url = new URL(to, url).href;
+  }
+  throw new Error('too many redirects');
+}
+
 async function read(url) {
   try { new URL(url); } catch { die('read needs a full address: https://…'); }
+  if (!await isPublic(url)) die('read opens public web pages only — not an address on this computer or a private network, and none with a password in it');
   const tried = [];
   // 1. Jina Reader (keyless, rate-limited) 2. the add-on 3. the page itself
   try {
@@ -69,7 +92,7 @@ async function read(url) {
   if (ar.ok) { const t = ar.items.map((x) => [x.title, x.text].filter(Boolean).join('\n\n')).join('\n\n---\n\n'); const j = judge(t); if (j.ok) return { route: `agent-reach/${ar.backend}`, text: t }; tried.push(`agent-reach: ${j.why}`); }
   else tried.push(ar.missing ? 'agent-reach: not installed (bash setup.sh --research)' : `agent-reach: ${ar.err || 'nothing came back'}${ar.limited ? ' — rate-limited: wait an hour, don\'t retry' : ''}`);
   try {
-    const r = await getText(url);
+    const r = await direct(url);
     const t = /html/i.test(r.type) ? htmlToText(r.text) : r.text;
     const j = r.status === 200 ? judge(t) : { ok: false, why: `status ${r.status}` };
     if (j.ok) return { route: 'direct', text: t };

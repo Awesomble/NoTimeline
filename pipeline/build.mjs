@@ -9,7 +9,7 @@
 // It stops at the first failing step and prints the one command to run again after fixing it.
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, project, die, rel } from './lib/core.mjs';
+import { ROOT, project, die, rel, ownEnv } from './lib/core.mjs';
 
 const args = process.argv.slice(2);
 const p = project(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--from'), 'usage: node pipeline/build.mjs <project> [--render] [--from <step>] [--quick]');
@@ -22,9 +22,9 @@ const steps = STEPS.slice(STEPS.indexOf(from)).filter((s) => wantRender || !['re
 for (const s of steps) {
   const extra = s === 'check' && args.includes('--quick') ? ['--quick'] : [];
   console.log(`\n━━ ${s} ━━`);
-  const r = spawnSync(process.execPath, [path.join(ROOT, 'pipeline', `${s}.mjs`), p.name, ...extra], { stdio: 'inherit', cwd: ROOT });
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'pipeline', `${s}.mjs`), p.name, ...extra], { stdio: 'inherit', cwd: ROOT, env: ownEnv() });
   if (r.status !== 0) {
-    console.log(`\n✗ stopped at "${s}". Fix what it reported above, then run:\n  node pipeline/build.mjs ${p.name} --from ${s}${wantRender && s !== 'render' && s !== 'review' ? ' --render' : ''}`);
+    console.log(`\n✗ stopped at "${s}". Fix what it reported above, then run:\n  node pipeline/build.mjs ${p.name} --from ${s === 'render' ? 'assemble --render' : s}${wantRender && s !== 'render' && s !== 'review' ? ' --render' : ''}`);
     process.exit(1);
   }
 }

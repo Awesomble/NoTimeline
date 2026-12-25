@@ -6,9 +6,11 @@
 //   language            what the script (cuts[].say) is written in — the spoken language, or the on-screen text when there is no narration
 //   captions.language   the main caption line ("" = same as language)
 //   captions.second     an optional second, smaller line in another language ("" = off)
-// Same language as the script → word by word: every word rises in when it is spoken, "keywords" get a highlight box.
-// Another language → subtitles from cuts[].sub (written by you in that language): whole phrases, cinema style, timed over the
-// cut's spoken span; "subKeywords" get the highlight. The second line always comes from cuts[].sub.
+// Same language as the script → word by word: every word rises in when it is spoken; "keywords" get a highlight strip, and strip and
+// text are wiped in together, so neither is ever seen without the other.
+// Another language → subtitles from cuts[].sub (written by you in that language), cinema style: a whole phrase is simply there while
+// it is spoken — no entrance effect, no word-by-word, no full stop or comma left hanging at the end. "subKeywords" get the highlight.
+// The second line always comes from cuts[].sub.
 // The band starts at captions.top (default y 1330 of 1920) — docs/safe-zones.md.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -85,7 +87,7 @@ function phraseGroups(lang, limit) {
       const a = sp.s - 0.04 + (acc / total) * (end - sp.s);
       acc += len(s);
       const b = sp.s - 0.04 + (acc / total) * (end - sp.s);
-      out.push({ cut: c, text: s, s: Math.max(c.start, a), e: Math.max(b, a + 0.4), keys: c.subKeywords || [] });
+      out.push({ cut: c, text: s.replace(/[\s.,;:、。，；：]+$/u, ''), s: Math.max(c.start, a), e: Math.max(b, a + 0.4), keys: c.subKeywords || [] });
     }
   }
   return out;
@@ -94,29 +96,38 @@ const lineGroups = main !== script ? phraseGroups(main, isCjk(main) ? 18 : Math.
 const secondGroups = second ? phraseGroups(second, isCjk(second) ? 22 : 44) : [];
 
 const wordSpan = (g, w) => `<span class="w" data-t="${r3(w.s - g.s)}">${esc(w.w)}</span>`;
+// Highlight strip: the same gap on all four sides of the letters as drawn. The text box is trimmed to cap height … baseline
+// (text-box, in the CSS), so only what sticks out of that — a descender, a line of short letters, Hangul — changes the padding.
+const PAD = 0.22;
+const stripPad = (text, lang) => {
+  if (isCjk(lang) && /[\u1100-\u11ff\u3040-\u30ff\u3130-\u318f\u3400-\u9fff\uac00-\ud7af]/.test(text)) return `${PAD + 0.09}em ${PAD + 0.02}em ${PAD + 0.1}em`;
+  const tall = /[A-Z0-9bdfhijklt!?%$€£"'“”‘’À-ÞĀ-ſ]/.test(text), below = /[gjpqyQ()ç]/.test(text), tail = /[,;]/.test(text);
+  return `${(PAD - (tall ? 0 : 0.18)).toFixed(2)}em ${PAD}em ${(PAD + (below ? 0.2 : tail ? 0.13 : 0)).toFixed(2)}em`;
+};
+const strip = (inner, text, lang) => `<span class="k"><span class="kx" style="padding:${stripPad(text, lang)}"><span class="hl"></span>${inner}</span></span>`;
 const wordHtml = (g) => {
   const parts = [];
   for (let i = 0; i < g.words.length;) {
     if (!g.words[i].k) { parts.push(wordSpan(g, g.words[i++])); continue; }
     const run = [];
     while (i < g.words.length && g.words[i].k) run.push(g.words[i++]);
-    parts.push(`<span class="k">${run.map((w) => wordSpan(g, w)).join(' ')}</span>`);
+    parts.push(strip(run.map((w) => wordSpan(g, w)).join(' '), run.map((w) => w.w).join(' '), main));
   }
   return parts.join(' ');
 };
-const lineHtml = (g) => {
+const lineHtml = (g, lang) => {
   let h = esc(g.text);
   for (const key of g.keys.filter(Boolean)) {
     const i = h.toLowerCase().indexOf(esc(key).toLowerCase());
-    if (i >= 0) h = `${h.slice(0, i)}<span class="k"><span class="w">${h.slice(i, i + esc(key).length)}</span></span>${h.slice(i + esc(key).length)}`;
+    if (i >= 0) h = `${h.slice(0, i)}${strip(`<span class="w">${h.slice(i, i + esc(key).length)}</span>`, key, lang)}${h.slice(i + esc(key).length)}`;
   }
   return h;
 };
 
 const rows = [
   ...wordGroups.map((g) => ({ cls: 'cap', mode: 'words', s: g.s, e: g.e, html: wordHtml(g) })),
-  ...lineGroups.map((g) => ({ cls: 'cap', mode: 'line', s: g.s, e: g.e, html: lineHtml(g) })),
-  ...secondGroups.map((g) => ({ cls: 'cap2', mode: 'line', s: g.s, e: g.e, html: lineHtml(g) })),
+  ...lineGroups.map((g) => ({ cls: 'cap', mode: 'line', s: g.s, e: g.e, html: lineHtml(g, main) })),
+  ...secondGroups.map((g) => ({ cls: 'cap2', mode: 'line', s: g.s, e: g.e, html: lineHtml(g, second) })),
 ];
 const total = J.timing.total;
 const doc = `<template>
@@ -128,9 +139,10 @@ const doc = `<template>
   ${main === 'ko' ? '.cap .line{word-break:keep-all}' : ''}
   .cap2 .line{font-family:${family(second || main)},sans-serif;font-weight:700;font-size:${Math.round(38 * k)}px;line-height:1.25;-webkit-text-stroke:${Math.round(7 * k)}px ${C.bg};white-space:nowrap}
   .w{display:inline-block;transform-origin:50% 85%}
-  .k{position:relative;display:inline-block;z-index:0;color:${C.bg};font-weight:900;-webkit-text-stroke:0;text-shadow:none;padding:.06em .26em .1em;margin:0 .12em;transform-origin:50% 60%}
+  .k{position:relative;display:inline-block;margin:0 .14em;transform-origin:50% 60%}
+  .kx{position:relative;display:inline-block;z-index:0;color:${C.bg};font-weight:900;line-height:1;text-box:trim-both cap alphabetic;-webkit-text-stroke:0;text-shadow:none}
   .k .w{position:relative;z-index:1;transform-origin:50% 60%}
-  .k .hl{position:absolute;z-index:0;inset:0;border-radius:.16em;background:${C.accent};transform-origin:0 50%;box-shadow:0 0 0 ${Math.round(5 * k)}px ${C.bg},0 8px 20px rgba(0,0,0,.45)}
+  .k .hl{position:absolute;z-index:0;inset:0;border-radius:.16em;background:${C.accent};box-shadow:0 0 0 ${Math.round(5 * k)}px ${C.bg},0 8px 20px rgba(0,0,0,.45)}
 </style>
 <div id="captions-root" data-composition-id="captions" data-start="0" data-duration="${total}" data-width="${WD}" data-height="${HT}">
 ${rows.map((r, i) => `  <div id="cap-${String(i).padStart(3, '0')}" class="clip ${r.cls}" data-start="${r3(r.s)}" data-duration="${r3(r.e - r.s)}" data-track-index="${r.cls === 'cap' ? 0 : 1}" data-mode="${r.mode}"><span class="line">${r.html}</span></div>`).join('\n')}
@@ -140,18 +152,13 @@ ${rows.map((r, i) => `  <div id="cap-${String(i).padStart(3, '0')}" class="clip 
   try {
     document.querySelectorAll('#captions-root .clip').forEach(function(cap){
       const s = parseFloat(cap.dataset.start);
-      cap.querySelectorAll('.k').forEach(function(k){ const hl=document.createElement('span'); hl.className='hl'; k.insertBefore(hl,k.firstChild); });
-      if (cap.dataset.mode === 'line') {
-        tl.fromTo(cap.querySelector('.line'), {opacity:0, y:${Math.round(14 * k)}}, {opacity:1, y:0, duration:.14, ease:'power2.out'}, s);
-        cap.querySelectorAll('.k .hl').forEach(function(hl){ tl.fromTo(hl, {scaleX:0}, {scaleX:1, duration:.16, ease:'power4.out'}, s + .06); });
-        return;
-      }
+      if (cap.dataset.mode === 'line') return;   // subtitles: on screen as a whole, nothing moves
       cap.querySelectorAll('.w').forEach(function(w){
         const t = s + parseFloat(w.dataset.t);
         const k = w.closest('.k');
         if (k && k.querySelector('.w') === w) {
-          tl.fromTo(k, {opacity:0, scale:1.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:.34, ease:'back.out(2.6)'}, t);
-          tl.fromTo(k.querySelector('.hl'), {scaleX:0}, {scaleX:1, duration:.16, ease:'power4.out'}, t);
+          tl.fromTo(k, {scale:1.6, rotation:-6}, {scale:1, rotation:-2, duration:.34, ease:'back.out(2.6)'}, t);
+          tl.fromTo(k.querySelector('.kx'), {clipPath:'inset(-60% 105% -60% -5%)'}, {clipPath:'inset(-60% -5% -60% -5%)', duration:.16, ease:'power4.out'}, t);
         } else if (!k) {
           tl.fromTo(w, {opacity:0, y:${Math.round(26 * k)}}, {opacity:1, y:0, duration:.16, ease:'power3.out'}, t);
         }

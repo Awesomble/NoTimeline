@@ -16,6 +16,9 @@ These files and tools are not covered by the NoTimeline License; their own licen
 
 | What | How | Licence |
 |---|---|---|
+| Node.js (only if missing) | `setup.sh` downloads the official build from nodejs.org into `.tools/` | MIT and the licences in its LICENSE file |
+| ffmpeg + ffprobe (only if missing) | `setup.sh`: Homebrew, or static builds from ffmpeg.martin-riedl.de into `.tools/` | GPL/LGPL — https://ffmpeg.org/legal.html |
+| uv (only if Python 3.10+ is missing, or for the research add-on) | Astral's installer, into `.tools/` | MIT or Apache License 2.0 |
 | HyperFrames CLI (HeyGen) | `npx hyperframes@<version>` | Apache License 2.0 |
 | GSAP (GreenSock) | `pipeline/setup.mjs` downloads `gsap.min.js` from npm into `vendor/` | GSAP Standard License — https://gsap.com/standard-license |
 | Kokoro-82M voice model + kokoro-onnx | `pipeline/setup.mjs` (pip into `.venv`), model fetched by `hyperframes tts` | model: Apache License 2.0 per upstream (hexgrad/Kokoro-82M) · kokoro-onnx: MIT (licence file in the package) |
@@ -24,4 +27,4 @@ These files and tools are not covered by the NoTimeline License; their own licen
 | Agent Reach (research add-on, optional) | `bash setup.sh --research` installs the pinned release into `.tools/` with uv | MIT — github.com/Panniantong/Agent-Reach |
 | Jina Reader, Google/YouTube autocomplete, Wikipedia API | called by `pipeline/research.mjs` over the internet (public pages only) | their terms of service |
 
-Optional paid services (ElevenLabs, OpenAI) are used only when you choose them and put your own key in `.env.local`; their terms apply to what you generate.
+Nothing above needs a paid service or an account. ElevenLabs, Typecast, OpenAI, Codex and the Gemini API are called only if you choose them; their terms apply to what you make with them.

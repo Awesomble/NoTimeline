@@ -6,7 +6,7 @@
 // Creates cuts.json, README.md and a HyperFrames project (index.html with the brand from studio.json, fonts, GSAP).
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, cpSync, copyFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, PROJECTS, RESOURCES, config, die, rel } from './lib/core.mjs';
+import { ROOT, PROJECTS, RESOURCES, config, die, rel, noLinks } from './lib/core.mjs';
 
 const args = process.argv.slice(2);
 const fromI = args.indexOf('--from');
@@ -15,6 +15,7 @@ const rest = args.filter((a, i) => !a.startsWith('--') && (fromI < 0 || i !== fr
 const slug = rest[0];
 if (!slug || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) die('usage: node pipeline/new.mjs <slug> ["Working title"] [--from examples/<name>]   (slug: lowercase letters, digits, dashes)');
 if (from && !existsSync(path.join(from, 'cuts.json'))) die(`${rel(from)} has no cuts.json`);
+if (from) noLinks(from);
 const title = rest[1] || slug.replace(/-/g, ' ').replace(/^./, (m) => m.toUpperCase());
 const cfg = config(from ? path.join(from, 'cuts.json') : undefined);
 const gsap = path.join(ROOT, 'vendor', 'gsap.min.js');
@@ -49,7 +50,7 @@ copyFileSync(gsap, path.join(hfDir, 'assets', 'vendor', 'gsap.min.js'));
 
 if (from) {
   // an example: its script, README, upload copy, cards, frames and assets (never its voice or output)
-  for (const f of ['cuts.json', 'README.md', 'publish.md']) if (existsSync(path.join(from, f))) copyFileSync(path.join(from, f), path.join(dir, f));
+  for (const f of ['cuts.json', 'README.md', 'publish.md', 'publish-carousel.md']) if (existsSync(path.join(from, f))) copyFileSync(path.join(from, f), path.join(dir, f));
   if (existsSync(path.join(from, 'cards'))) cpSync(path.join(from, 'cards'), path.join(dir, 'cards'), { recursive: true });
   for (const sub of ['compositions', 'assets']) { const s = path.join(from, 'hyperframes', sub); if (existsSync(s) && statSync(s).isDirectory()) cpSync(s, path.join(hfDir, sub), { recursive: true }); }
 } else {

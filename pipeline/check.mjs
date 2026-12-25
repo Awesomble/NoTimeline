@@ -7,7 +7,9 @@
 //
 // The sheet shows 0, 0.5 … 3 s (the hook) and the start / middle / end of every cut. Look at it before rendering:
 // is frame 0 a poster? does every cut show the thing being said? is anything cut off or covered by captions?
-import { existsSync, readFileSync, readdirSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
+// Next to it: poster.jpg (frame 0) and poster-notext.jpg (the same frame with all text made invisible) — the cold read (④, step 1).
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, copyFileSync, cpSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { config, project, loadCuts, readJSON, hf, ffmpeg, rel, r3, norm, cutText, die } from './lib/core.mjs';
 
@@ -91,6 +93,22 @@ if (A?.bgm && !existsSync(path.join(p.hf, A.bgm.file))) H('music file missing �
 if (A && !(A.sfx || []).length) S('no sound effects — give visual events (entrances, impacts, reveals) a sound');
 const readme = existsSync(path.join(p.dir, 'README.md')) ? readFileSync(path.join(p.dir, 'README.md'), 'utf8') : '';
 const facts = readme.split('## Facts')[1]?.split('\n## ')[0] || '';
+// the plan's promises (README "Concept and payoff", ② plan): one device for the whole video, and where each part of the answer is paid
+const plan = readme.split('## Concept and payoff')[1]?.split('\n## ')[0];
+if (plan == null) S('README has no "## Concept and payoff" section — copy it from templates/project/README.md and fill it in');
+else {
+  const line = (name) => (plan.match(new RegExp(`^- ${name}[^:\\n]*:[ \\t]*(.*)$`, 'mi'))?.[1] || '').trim();
+  if (!/→|->/.test(line('Concept'))) H('README "Concept": write it as "<fact> → <device that shows it>"');
+  for (const k of ['Answer', 'Why', 'Action', 'Condition']) {
+    const v = line(k);
+    if (!v) H(`README payoff "${k}": name the cut that pays it, or "none — <reason>"`);
+    else if (!/^none\b/i.test(v) && !ids.some((id) => v.includes(id))) H(`README payoff "${k}": "${v.slice(0, 50)}" names no cut of this video (${ids.join(', ')})`);
+    else if (/^none\W*$/i.test(v)) H(`README payoff "${k}": "none" needs a reason`);
+  }
+  const cold = (readme.match(/^- Cold read[^:\n]*:[ \t]*(.*)$/mi)?.[1] || '').trim();
+  if (J.timing && !cold) S('README "Cold read" is empty — show poster-notext.jpg, then poster.jpg, to someone who has not read the script (④, step 1)');
+  else if (/picture:\s*(none|nothing|opposite)/i.test(cold)) H('README "Cold read": the picture does not show what the hook points at — change the picture, not the words, and read it again');
+}
 if (!/^\|(?!\s*Claim|\s*-)/m.test(facts)) S('README "Facts" has no rows — every on-screen claim needs a checked source');
 for (const sub of ['images', 'clips']) {
   const d = path.join(p.hf, 'assets', sub);
@@ -146,5 +164,23 @@ else {
   ffmpeg(['-framerate', '1', '-i', path.join(seq, '%04d.png'), '-vf', `scale=270:-2,pad=280:490:5:5:white,tile=${cols}x${rows}:color=white`, '-frames:v', '1', '-q:v', '3', sheet]);
   rmSync(seq, { recursive: true, force: true });
   console.log(`  sheet → ${rel(sheet)}  (left→right, top→bottom; times: ${ordered.map((x) => x.t).join(', ')})`);
+  if (ordered[0].t === 0) poster(path.join(snapDir, ordered[0].f));
 }
+}
+
+/** Frame 0 alone, and frame 0 with every letter invisible (made from a throwaway copy — the project is not touched). */
+function poster(png) {
+  const dir = path.join(p.out, 'review'), tmp = path.join(os.tmpdir(), `nt-notext-${process.pid}`), shots = path.join(tmp, 'shots');
+  ffmpeg(['-i', png, '-q:v', '2', path.join(dir, 'poster.jpg')]);
+  try {
+    cpSync(p.hf, path.join(tmp, 'hf'), { recursive: true });
+    const NOTEXT = '<style>*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}svg text,svg tspan{fill:transparent!important;stroke:transparent!important}</style>';
+    const index = path.join(tmp, 'hf', 'index.html');
+    writeFileSync(index, readFileSync(index, 'utf8').replace('</head>', `${NOTEXT}</head>`));
+    hf(['snapshot', path.join(tmp, 'hf'), '--at', '0', '--no-end', '--output', shots, '--json'], { capture: true, allowFail: true });
+    const shot = existsSync(shots) ? readdirSync(shots).find((f) => f.endsWith('.png')) : null;
+    if (!shot) { console.log('! could not make poster-notext.jpg'); return; }
+    ffmpeg(['-i', path.join(shots, shot), '-q:v', '2', path.join(dir, 'poster-notext.jpg')]);
+    console.log(`  poster → ${rel(path.join(dir, 'poster.jpg'))} · without its text: ${rel(path.join(dir, 'poster-notext.jpg'))}`);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
 }

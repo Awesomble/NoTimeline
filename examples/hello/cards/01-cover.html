@@ -1,12 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><link rel="stylesheet" href="cards.css">
-<style>.field{position:absolute;inset:0;transform:rotate(-9deg);transform-origin:50% 60%}.stamp{position:absolute;left:520px;top:1150px;padding:18px 34px;border:9px solid var(--alert);border-radius:20px;color:var(--alert);font-weight:900;font-size:76px;background:rgba(14,17,22,.9);transform:rotate(-8deg)}h1{font-size:190px;top:190px}</style></head>
+<style>
+h1{font-size:216px;top:158px}
+h1 b{font-weight:900;color:var(--accent)}
+.note{position:absolute;left:72px;top:850px;width:290px;padding:30px 28px;border-radius:18px;background:var(--ink);transform:rotate(-7deg)}
+.note i{display:block;height:15px;border-radius:8px;background:#5F6670;margin:0 0 17px}
+.note i:last-child{margin:0}
+.film{position:absolute;left:470px;top:610px;width:430px;height:764px;border-radius:44px;border:12px solid var(--ink);overflow:hidden;background:#1a2030;box-shadow:0 0 120px rgba(58,134,255,.55)}
+.film i{position:absolute;display:block;border-radius:16px}
+.play{position:absolute;left:118px;top:250px;width:170px;height:170px;border-radius:50%;background:var(--alert);box-shadow:0 0 60px rgba(255,89,100,.8)}
+.play:after{content:"";position:absolute;left:64px;top:46px;border-left:62px solid var(--ink);border-top:39px solid transparent;border-bottom:39px solid transparent}
+</style></head>
 <body><div class="card">
-<div class="field"><i style="position:absolute;left:-40px;top:560px;width:380px;height:84px;border-radius:14px;background:var(--accent2)"></i><i style="position:absolute;left:360px;top:560px;width:240px;height:84px;border-radius:14px;background:var(--accent)"></i><i style="position:absolute;left:620px;top:560px;width:520px;height:84px;border-radius:14px;background:var(--alert)"></i><i style="position:absolute;left:60px;top:670px;width:300px;height:84px;border-radius:14px;background:var(--alert)"></i><i style="position:absolute;left:380px;top:670px;width:560px;height:84px;border-radius:14px;background:var(--muted)"></i><i style="position:absolute;left:-20px;top:780px;width:240px;height:84px;border-radius:14px;background:var(--accent)"></i><i style="position:absolute;left:240px;top:780px;width:360px;height:84px;border-radius:14px;background:var(--accent2)"></i><i style="position:absolute;left:620px;top:780px;width:480px;height:84px;border-radius:14px;background:var(--accent)"></i><i style="position:absolute;left:100px;top:890px;width:640px;height:84px;border-radius:14px;background:var(--accent)"></i><i style="position:absolute;left:760px;top:890px;width:360px;height:84px;border-radius:14px;background:var(--accent2)"></i><i style="position:absolute;left:0px;top:1000px;width:320px;height:84px;border-radius:14px;background:var(--alert)"></i><i style="position:absolute;left:340px;top:1000px;width:480px;height:84px;border-radius:14px;background:var(--accent2)"></i><i style="position:absolute;left:840px;top:1000px;width:300px;height:84px;border-radius:14px;background:var(--muted)"></i><i style="position:absolute;left:120px;top:1110px;width:520px;height:84px;border-radius:14px;background:var(--muted)"></i><i style="position:absolute;left:660px;top:1110px;width:440px;height:84px;border-radius:14px;background:var(--alert)"></i><i style="position:absolute;left:700px;top:500px;width:8px;height:760px;background:var(--alert)"></i></div>
-<p class="label">No timeline</p>
-<h1>NEVER<br>EDITED</h1>
-<div class="stamp">0 EDITS</div>
-<i class="next"></i>
+<p class="label">No editing app</p>
+<h1><b>5</b> LINES,<br><b>1</b> VIDEO</h1>
+<div class="note"><i style="width:100%"></i><i style="width:78%"></i><i style="width:92%"></i><i style="width:84%"></i><i style="width:62%"></i></div>
+<div class="film">
+<i style="left:-30px;top:70px;width:260px;height:70px;background:var(--accent2);transform:rotate(-12deg)"></i>
+<i style="left:230px;top:120px;width:220px;height:70px;background:var(--accent);transform:rotate(9deg)"></i>
+<i style="left:-20px;top:470px;width:210px;height:70px;background:var(--accent);transform:rotate(14deg)"></i>
+<i style="left:210px;top:500px;width:240px;height:70px;background:var(--accent2);transform:rotate(-10deg)"></i>
+<i style="left:60px;top:610px;width:300px;height:70px;background:var(--muted);transform:rotate(-4deg)"></i>
+<div class="play"></div>
+</div>
 </div></body>
 </html>

@@ -2,12 +2,13 @@
 # First step on any computer (macOS, Linux, Windows via WSL). No admin rights needed.
 #   bash setup.sh                 install what is missing, then: node pipeline/setup.mjs --defaults (if there is no studio.json yet)
 #   bash setup.sh <options>       same, then: node pipeline/setup.mjs <options>   (e.g. --language ko --voice say)
-#   bash setup.sh --doctor        install nothing — report what this computer has (runs pipeline/doctor.mjs when Node is there)
+#   bash setup.sh --doctor        change nothing here — report what this computer has (runs pipeline/doctor.mjs when Node is there;
+#                                 its HyperFrames check may download that tool into npm's cache)
 #
 # What it installs, only when missing, into .tools/ inside this folder (git-ignored):
 #   Node.js 24 — the official build from nodejs.org, checked against nodejs.org's SHA-256 list
 #   ffmpeg + ffprobe — with Homebrew on macOS if you have it; otherwise the static builds from ffmpeg.martin-riedl.de
-#                      (macOS and Linux, Intel and ARM), each checked against its published SHA-256
+#                      (macOS and Linux, Intel and ARM), each checked against the SHA-256 the same site publishes
 # If it installed anything, it adds .tools/bin to PATH in your shell profile (one marked line; --no-profile skips that).
 set -euo pipefail
 cd "$(dirname "$0")"

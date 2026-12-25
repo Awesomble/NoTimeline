@@ -7,7 +7,7 @@
     "instagram": { "label": "Instagram Reels", "caption_max": 2200, "hashtags_max": 5, "hashtags_best": [3, 5], "comment_max": 2200, "note": "only the first ~125 characters show before 'more'" },
     "threads":   { "label": "Threads / Facebook", "text_max": 500, "hashtags_max": 1, "comment_max": 500, "note": "one topic tag" },
     "x":         { "label": "X", "text_max": 280, "weights": { "cjk": 2, "url": 23, "emoji": 2 }, "hashtags_best": [1, 2], "comment_max": 280 },
-    "carousel":  { "label": "Card post (Instagram / Threads / Facebook)", "caption_max": 2200, "hashtags_max": 5, "comment_max": 2200 }
+    "carousel":  { "label": "Card post (one copy for every platform)", "title_max": 90, "text_max": 280, "hashtags_max": 5, "hashtags_best": [3, 3], "comment_max": 280, "note": "projects/<p>/publish-carousel.md — short enough for X, so the same text fits everywhere" }
   },
   "banned": [
     { "pattern": "\\b(the (best|cheapest|biggest|worst)|world'?s (first|best|only)|number one|no\\.? ?1)\\b", "flags": "i", "label": "superlative without proof — use the checked number, or drop it" },

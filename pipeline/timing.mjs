@@ -35,6 +35,7 @@ const tempo = cfg.voice.tempo || 1;
 const noVoice = cfg.voice.provider === 'none';
 const readTime = (line) => (['ja', 'zh'].includes(cfg.language) ? 0.12 * [...line.replace(/\s/g, '')].length : 0.28 * tokens(line).length) + 0.5;
 const atempo = (t) => { const f = []; let x = t; while (x > 2) { f.push('atempo=2'); x /= 2; } while (x < 0.5) { f.push('atempo=0.5'); x /= 0.5; } f.push(`atempo=${x.toFixed(4)}`); return f.join(','); };
+const VOICE_PEAK = 0.56;   // −5 dBFS: speech has a few sharp peaks (well under 1 % of it) that would leave no room for a sound effect on the same word
 const voiceOut = path.join(p.hf, 'assets', 'voice');
 mkdirSync(voiceOut, { recursive: true });
 
@@ -54,7 +55,7 @@ for (const [i, c] of J.cuts.entries()) {
     if (!existsSync(raw)) die(`${c.id}: no voice yet — run node pipeline/voice.mjs ${p.name}`);
     const out = path.join(voiceOut, `${c.id}.wav`);
     const trim = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02';
-    ffmpeg(['-i', raw, '-af', `${trim},areverse,${trim},areverse,${tempo !== 1 ? atempo(tempo) + ',' : ''}loudnorm=I=${cfg.audio.voiceLufs}:TP=-1.5:LRA=11`, '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', out]);
+    ffmpeg(['-i', raw, '-af', `${trim},areverse,${trim},areverse,${tempo !== 1 ? atempo(tempo) + ',' : ''}loudnorm=I=${cfg.audio.voiceLufs}:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=${VOICE_PEAK}:level=disabled:attack=3:release=60`, '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', out]);
     c.voiceDur = r3(duration(out));
     c.voiceAt = c.voiceAt ?? (i === 0 ? 0.05 : 0.1);
     c.dur = c.voiceAt + c.voiceDur + (c.tail ?? 0.3) + (c.hold ?? 0);

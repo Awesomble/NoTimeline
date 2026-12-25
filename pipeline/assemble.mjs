@@ -9,7 +9,7 @@
 // A frame is hyperframes/compositions/frames/<cut id>.html — times inside a frame start at 0 = the cut's start.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { config, project, loadCuts, readJSON, die, rel, r3, cutText } from './lib/core.mjs';
+import { config, project, loadCuts, readJSON, die, rel, r3, cutText, scriptJSON } from './lib/core.mjs';
 
 const p = project(process.argv[2], 'usage: node pipeline/assemble.mjs <project>');
 const cfg = config(p);
@@ -67,7 +67,7 @@ let html = readFileSync(indexFile, 'utf8');
 const W = readJSON(path.join(p.hf, 'words.json'), { cuts: {} });
 const local = Object.fromEntries(J.cuts.map((c) => [c.id, (W.cuts[c.id] || []).map((w) => [w.w, r3(w.s - c.start)])]));
 const durs = Object.fromEntries(J.cuts.map((c) => [c.id, c.dur]));
-const wordsScript = `<script id="nt-words">window.__words=${JSON.stringify(local)};window.__cuts=${JSON.stringify(durs)};window.__dur=function(cut){return (window.__cuts||{})[cut]||0;};window.__at=function(cut,word,nth){var l=(window.__words||{})[cut]||[],n=nth||1,f=function(s){return String(s).toLowerCase().normalize('NFKD').replace(/[^\\p{L}\\p{N}]/gu,'')};for(var i=0;i<l.length;i++)if(f(l[i][0])===f(word)&&--n===0)return l[i][1];console.error('[__at] no word "'+word+'" in '+cut);return 0;};</script>`;
+const wordsScript = `<script id="nt-words">window.__words=${scriptJSON(local)};window.__cuts=${scriptJSON(durs)};window.__dur=function(cut){return (window.__cuts||{})[cut]||0;};window.__at=function(cut,word,nth){var l=(window.__words||{})[cut]||[],n=nth||1,f=function(s){return String(s).toLowerCase().normalize('NFKD').replace(/[^\\p{L}\\p{N}]/gu,'')};for(var i=0;i<l.length;i++)if(f(l[i][0])===f(word)&&--n===0)return l[i][1];console.error('[__at] no word "'+word+'" in '+cut);return 0;};</script>`;
 html = /<script id="nt-words">[\s\S]*?<\/script>/.test(html) ? html.replace(/<script id="nt-words">[\s\S]*?<\/script>/, () => wordsScript) : html.replace(/(<script src="assets\/vendor\/gsap\.min\.js"><\/script>)/, (m) => `${m}\n  ${wordsScript}`);
 const start = html.indexOf('<!-- tracks:start'), end = html.indexOf('<!-- tracks:end -->');
 if (start < 0 || end < 0) die(`${rel(indexFile)} lost its <!-- tracks:start --> / <!-- tracks:end --> markers`);

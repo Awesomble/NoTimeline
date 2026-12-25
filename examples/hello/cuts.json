@@ -35,21 +35,18 @@
         {
           "sound": "whoosh-quick",
           "at": 0.1,
-          "volume": 0.45,
           "note": "playhead starts"
         },
         {
           "sound": "impact-punch",
           "word": "never",
           "offset": -0.02,
-          "volume": 0.7,
           "note": "clips drop"
         },
         {
           "sound": "whoosh-low-short",
           "word": "editor.",
           "offset": 0.1,
-          "volume": 0.5,
           "note": "push into the next cut"
         }
       ]
@@ -65,19 +62,17 @@
         {
           "sound": "card-place",
           "at": 0.05,
-          "volume": 0.6,
           "note": "card lands"
         },
         {
           "sound": "pop-pluck",
           "word": "five",
-          "volume": 0.8,
           "note": "5 slams"
         },
         {
           "sound": "typing",
           "word": "lines",
-          "volume": 0.35,
+          "level": -6,
           "note": "lines type in"
         }
       ]
@@ -93,19 +88,17 @@
         {
           "sound": "riser-short",
           "word": "line",
-          "volume": 0.35,
+          "level": -6,
           "note": "waveform grows"
         },
         {
           "sound": "card-slide",
           "word": "timing,",
-          "volume": 0.6,
           "note": "blocks drop"
         },
         {
           "sound": "chime-up",
           "word": "voice",
-          "volume": 0.5,
           "note": "VOICE: OPTIONAL"
         }
       ]
@@ -121,19 +114,16 @@
         {
           "sound": "whoosh-snap",
           "at": 0.05,
-          "volume": 0.5,
           "note": "shapes enter"
         },
         {
           "sound": "impact-trailer-short",
           "word": "code,",
-          "volume": 0.6,
           "note": "</> slams"
         },
         {
           "sound": "tick",
           "word": "frame",
-          "volume": 0.6,
           "note": "counter"
         }
       ]
@@ -150,13 +140,11 @@
         {
           "sound": "impact-soft",
           "word": "Your",
-          "volume": 0.7,
           "note": "YOUR TURN"
         },
         {
           "sound": "success-tones",
           "word": "video.",
-          "volume": 0.55,
           "note": "play button"
         }
       ]

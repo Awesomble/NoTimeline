@@ -1,6 +1,11 @@
-# secrets
-.env.local
-.env
+# secrets — any file a key could end up in, including copies and renamed ones (.env.local.txt, env.local, .env.local.bak)
+.env*
+!.env.example
+*env.local*
+*.env
+*.pem
+*.key
+cookies*.txt
 
 # installed at setup
 .venv/

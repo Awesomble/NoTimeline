@@ -6,7 +6,7 @@ Platform buttons, titles and progress bars cover parts of a vertical video. Hype
 |---|---|---|
 | Key text and numbers | x 120–888 · y 288–1248 | the hook, titles, values, labels you must be able to read |
 | …lower half | below y 840, keep left of x 780 | TikTok's like/comment/share column sits on the right |
-| Captions | y 1330–1500, x 90–990 (`studio.json` `captions.top`) | burned-in captions, one or two short lines |
+| Captions | y 1330–1500, x 90–990 (`studio.json` `captions.top`) | burned-in captions, one or two short lines; with a second language line the band is y 1310–1520 |
 | Bleed | the whole 1080 × 1920 | backgrounds, photos, clips, decorative motion, entrances from off-screen |
 
 Clear areas used by `hyperframes check` (converted to 1080 × 1920): TikTok x 120–960 · y 240–840 then x 120–780 · y 840–1260; Instagram Reels x 65–1015 · y 269–1248; YouTube Shorts x 48–888 · y 288–1248.
